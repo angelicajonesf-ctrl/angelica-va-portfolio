@@ -1431,3 +1431,27 @@
 [data-theme="dark"] .travel-summary__metrics > div:nth-child(3) strong, .dark .travel-summary__metrics > div:nth-child(3) strong { color: #81c995; }
 @media (max-width: 600px) { .travel-summary { padding: 14px; } .travel-summary__metrics { grid-template-columns: 1fr; } .travel-summary__button { width: 100%; box-sizing: border-box; } }
 @media (prefers-reduced-motion: reduce) { .travel-summary__button { transition: none; } .travel-summary__button:hover { transform: none; } }
+/* ============================================
+   MOVING PROJECT CARDS — IMAGE ALIGNMENT
+   ============================================ */
+
+.inbox-task-preview__image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 2.1 / 1;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 8px;
+}
+
+.inbox-task-preview__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  aspect-ratio: auto;
+  margin: 0 auto;
+}
