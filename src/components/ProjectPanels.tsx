@@ -115,6 +115,20 @@ const executiveCases = [
     result:
       'A functional portfolio sample containing 22 registered documents across six business categories, supported by eight main folders, document links, version tracking, and review monitoring.',
   },
+  {
+    id: 'travel',
+    number: '05',
+    title: 'Travel Management',
+    eyebrow: 'Executive Travel Management',
+    headline: 'From travel research to',
+    highlight: 'executive-ready recommendations.',
+    description: 'A simulated executive business trip to Singapore, covering flight and hotel research, ground transportation, budget analysis and approval planning.',
+    tool: 'Google Sheets · Airline Websites · Hotel Websites · Klook · LTA Singapore',
+    shots: [],
+    challenge: 'Balance cost, comfort, scheduling and booking flexibility within a proposed travel budget.',
+    approach: 'Compared three airlines, three hotels and three transportation options, then consolidated the findings into a five-tab workbook with a budget and approval workflow.',
+    result: 'An executive-ready portfolio sample with an estimated budget of ₱93,465.71 and ₱6,534.29 remaining from the proposed ₱100,000 budget. Rates are provisional; no bookings were made.',
+  },
 ]
 
 /* ========================================
@@ -459,6 +473,87 @@ function DMSDeliverables() {
     </div>
   )
 }
+const travelDeliverables = [
+  {
+    "number": "01",
+    "phase": "PLAN",
+    "title": "Travel Requirements",
+    "file": "travel-requirements.png",
+    "description": "Trip objectives, dates, preferences and proposed budget."
+  },
+  {
+    "number": "02",
+    "phase": "COMPARE",
+    "title": "Flight Comparison",
+    "file": "flight-comparison.png",
+    "description": "Airline schedules, fares, baggage and booking conditions."
+  },
+  {
+    "number": "03",
+    "phase": "RESEARCH",
+    "title": "Hotel Comparison",
+    "file": "hotel-comparison.png",
+    "description": "Accommodation options, amenities, rates and policies."
+  },
+  {
+    "number": "04",
+    "phase": "COORDINATE",
+    "title": "Ground Transportation",
+    "file": "ground-transportation.png",
+    "description": "Private transfers, taxi and MRT options."
+  },
+  {
+    "number": "05",
+    "phase": "RECOMMEND",
+    "title": "Executive Recommendation",
+    "file": "travel-recommendation.png",
+    "description": "Consolidated arrangements, estimated budget and approval requirements."
+  }
+]
+
+function TravelDeliverables() {
+  return (
+    <div className="meeting-project dms-project">
+      <div className="meeting-project__intro">
+        <span className="meeting-project__label">THE DELIVERABLES</span>
+        <h3>A complete executive travel planning workbook.</h3>
+        <p>Singapore · January 18–21, 2027 · Illustrative portfolio sample</p>
+        <p>Proposed budget: ₱100,000 · Estimated cost: ₱93,465.71 · Remaining: ₱6,534.29</p>
+        <a href="https://docs.google.com/spreadsheets/d/16UBjmdDaffoyApL04LlgQb2RBMcOu4tLLPqR0Ni4UXU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">View Full Project ↗</a>
+      </div>
+      <div className="meeting-deliverables">
+        {travelDeliverables.map((item) => (
+          <article className="meeting-deliverable" key={item.number}>
+            <div className="meeting-deliverable__top">
+              <span className="meeting-deliverable__number">{item.number}</span>
+              <span className="meeting-deliverable__phase">{item.phase}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <a className="meeting-deliverable__preview" href={inboxAsset(item.file)} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.title} in a new tab`}>
+              <img src={inboxAsset(item.file)} alt={item.title} loading="lazy" decoding="async" />
+            </a>
+            <div className="meeting-deliverable__footer">
+              <span>Google Sheets</span>
+              <a href={inboxAsset(item.file)} target="_blank" rel="noopener noreferrer">View screenshot ↗</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="meeting-workflow">
+        <span className="meeting-project__label">TRAVEL MANAGEMENT PROCESS</span>
+        <div className="meeting-workflow__steps">
+          {['Plan', 'Compare', 'Research', 'Coordinate', 'Recommend'].map((step, index) => (
+            <div className="meeting-workflow__step" key={step}>
+              <span>{`0${index + 1}`}</span><strong>{step}</strong>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function AutomationsPanel() {
   const [activeCase, setActiveCase] = useState(0)
   const project = executiveCases[activeCase]
@@ -534,6 +629,10 @@ export function AutomationsPanel() {
 
   <DMSDeliverables />
 
+) : project.id === 'travel' ? (
+
+  <TravelDeliverables />
+
 ) : (
 
             <div className="inbox-case__comparison">
@@ -588,7 +687,7 @@ export function AutomationsPanel() {
 
           <footer className="inbox-case__footer">
             <span>
-             {project.id === 'meeting' || project.id === 'dms'
+             {project.id === 'meeting' || project.id === 'dms' || project.id === 'travel'
   ? 'Tools: '
   : 'Tool: '}
               {project.tool}
