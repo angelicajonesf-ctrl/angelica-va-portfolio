@@ -181,7 +181,7 @@ export default function ProjectsGrid() {
           {FILTERS.map((f) => (
             <button
               key={f.key}
-              key={p.id}
+      
               type="button"
               className="pfilter__btn"
               aria-pressed={cat === f.key}
