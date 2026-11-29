@@ -1,3 +1,4 @@
+import '../styles/portfolio-six.css'
 import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowUpRight, X, CursorClick } from '@/components/slab'
