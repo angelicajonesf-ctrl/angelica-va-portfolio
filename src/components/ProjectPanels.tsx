@@ -518,8 +518,18 @@ function TravelDeliverables() {
         <span className="meeting-project__label">THE DELIVERABLES</span>
         <h3>A complete executive travel planning workbook.</h3>
         <p>Singapore · January 18–21, 2027 · Illustrative portfolio sample</p>
-        <p>Proposed budget: ₱100,000 · Estimated cost: ₱93,465.71 · Remaining: ₱6,534.29</p>
-        <a href="https://docs.google.com/spreadsheets/d/16UBjmdDaffoyApL04LlgQb2RBMcOu4tLLPqR0Ni4UXU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">View Full Project ↗</a>
+        <div className="travel-summary">
+          <div className="travel-summary__metrics">
+            <div><span>Proposed budget</span><strong>₱100,000</strong></div>
+            <div><span>Estimated cost</span><strong>₱93,465.71</strong></div>
+            <div><span>Remaining budget</span><strong>₱6,534.29</strong></div>
+          </div>
+          <div className="travel-summary__workbook">
+            <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path fill="#188038" d="M4 2h11l5 5v15H4z"/><path fill="#81c995" d="M15 2v5h5z"/><path fill="none" stroke="#fff" strokeWidth="1.2" d="M7 10h10v8H7zM7 14h10M12 10v8"/></svg>
+            <div><strong>Executive Travel Workbook</strong><p>Google Sheets · 5 worksheets</p></div>
+            <a className="travel-summary__button" href="https://docs.google.com/spreadsheets/d/16UBjmdDaffoyApL04LlgQb2RBMcOu4tLLPqR0Ni4UXU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">View Full Project <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
       <div className="meeting-deliverables">
         {travelDeliverables.map((item) => (
