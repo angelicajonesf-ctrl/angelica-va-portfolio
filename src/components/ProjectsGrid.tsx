@@ -101,6 +101,11 @@ function WorkflowsPreview() {
   title: 'Document Management',
   image: 'dms-dashboard.png',
 },
+    {
+      number: '05',
+      title: 'Travel Management',
+      image: 'travel-recommendation.png',
+    },
   ]
 
   return (
