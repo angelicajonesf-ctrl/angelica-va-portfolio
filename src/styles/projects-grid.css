@@ -1412,3 +1412,22 @@
     grid-column: span 2;
   }
 }
+
+/* EXECUTIVE TRAVEL — WORKBOOK SUMMARY */
+.travel-summary { margin-top: 8px; padding: 20px; border: 1px solid var(--meeting-border); border-radius: 16px; background: var(--meeting-surface); display: grid; gap: 18px; }
+.travel-summary__metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.travel-summary__metrics > div { display: flex; flex-direction: column; gap: 5px; padding: 14px; border-radius: 10px; background: var(--meeting-preview); }
+.travel-summary__metrics span { font-size: 12px; color: var(--muted); }
+.travel-summary__metrics strong { font-size: clamp(16px, 2vw, 26px); font-weight: 700; color: var(--navy); }
+.travel-summary__metrics > div:nth-child(2) strong { color: var(--orange-ink); }
+.travel-summary__metrics > div:nth-child(3) strong { color: #247b57; }
+.travel-summary__workbook { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--meeting-border); padding-top: 16px; }
+.travel-summary__workbook > svg { flex: none; }
+.travel-summary__workbook > div { flex: 1; min-width: 160px; }
+.travel-summary__workbook strong { font-size: 14px; }
+.travel-summary__button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 20px; border-radius: 10px; background: #bf315e; color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+.travel-summary__button:hover { background: #a52a52; color: #fff; transform: translateY(-2px); }
+.travel-summary__button:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+[data-theme="dark"] .travel-summary__metrics > div:nth-child(3) strong, .dark .travel-summary__metrics > div:nth-child(3) strong { color: #81c995; }
+@media (max-width: 600px) { .travel-summary { padding: 14px; } .travel-summary__metrics { grid-template-columns: 1fr; } .travel-summary__button { width: 100%; box-sizing: border-box; } }
+@media (prefers-reduced-motion: reduce) { .travel-summary__button { transition: none; } .travel-summary__button:hover { transform: none; } }
