@@ -60,4 +60,120 @@
 @media(max-width:1099px){.pgrid .portfolio-six{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(260px,auto);}.pgrid .portfolio-six > [data-id="workflows"] .inbox-task-preview{height:220px;}}
 @media(max-width:639px){.pgrid .portfolio-six{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(260px,auto);}.pgrid .portfolio-six > .bento__card--wide{grid-column:span 1;}.pgrid .portfolio-six > [data-id="workflows"]{display:flex;}.pgrid .portfolio-six > [data-id="workflows"] .inbox-task-preview{flex:none;height:210px;}.pgrid .portfolio-six .bento__title{font-size:18px;}}
 @media(prefers-reduced-motion:reduce){.portfolio-six :is(.pg-track,.pg-post,.pg-bars i,.pg-flow span,.inbox-task-preview__track){animation:none!important;}.pg-post{transform:translate(-50%,-50%) translateX(var(--offset)) rotate(var(--rotation));}}
+/* ========================================
+   FIX PORTFOLIO CARD HEIGHTS
+======================================== */
 
+.pgrid .portfolio-six {
+  height: auto !important;
+  min-height: 0 !important;
+  grid-template-rows: 250px 310px !important;
+  grid-auto-rows: 310px;
+  align-items: stretch;
+}
+
+/* Prevent cards from expanding */
+
+.pgrid .portfolio-six > .bento__card {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 310px;
+  box-sizing: border-box;
+  overflow: hidden !important;
+}
+
+/* Executive marquee viewport */
+
+.pgrid .portfolio-six 
+[data-id="workflows"] .inbox-task-preview {
+  height: 210px !important;
+  min-height: 0 !important;
+  max-height: 210px !important;
+  overflow: hidden !important;
+  align-self: center;
+}
+
+/* Keep marquee track independent */
+
+.pgrid .portfolio-six 
+.inbox-task-preview__track {
+  height: max-content !important;
+  flex-shrink: 0;
+}
+
+/* Real Estate and Website marquees */
+
+.pgrid .portfolio-six .pg-reel {
+  height: 115px !important;
+  min-height: 115px !important;
+  max-height: 115px !important;
+  flex: 0 0 115px !important;
+  overflow: hidden;
+}
+
+/* Social media animation */
+
+.pgrid .portfolio-six .pg-fan {
+  height: 130px !important;
+  min-height: 130px !important;
+  max-height: 130px !important;
+  flex: 0 0 130px !important;
+}
+
+/* Reporting dashboard */
+
+.pgrid .portfolio-six .pg-dash {
+  height: 130px !important;
+  min-height: 130px !important;
+  max-height: 130px !important;
+  flex: 0 0 130px !important;
+  box-sizing: border-box;
+}
+
+.pgrid .portfolio-six .pg-bars {
+  height: 65px !important;
+  min-height: 0 !important;
+  max-height: 65px !important;
+  flex: 1 1 0;
+}
+
+/* SOP workflow */
+
+.pgrid .portfolio-six .pg-flow {
+  height: 130px !important;
+  min-height: 130px !important;
+  max-height: 130px !important;
+  flex: 0 0 130px !important;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1099px) {
+  .pgrid .portfolio-six {
+    grid-template-rows: none !important;
+    grid-auto-rows: 320px !important;
+  }
+
+  .pgrid .portfolio-six > .bento__card {
+    max-height: 320px;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 639px) {
+  .pgrid .portfolio-six {
+    grid-auto-rows: auto !important;
+  }
+
+  .pgrid .portfolio-six > .bento__card {
+    height: auto !important;
+    min-height: 290px !important;
+    max-height: none !important;
+  }
+
+  .pgrid .portfolio-six 
+  [data-id="workflows"] {
+    min-height: 380px !important;
+  }
+}
