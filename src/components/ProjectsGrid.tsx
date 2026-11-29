@@ -220,7 +220,7 @@ export default function ProjectsGrid() {
                 <ArrowUpRight size={15} weight="bold" aria-hidden="true" className="bento__arrow" />
               </span>
               <p.Preview />
-              {p.id !== "workflows" && <span className="pg-demo-label">Illustrative preview</span>}
+          
             </button>
 
           ))}
