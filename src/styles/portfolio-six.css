@@ -1407,3 +1407,279 @@
   }
 
 }
+/* =========================================
+   CRM & PIPELINE MANAGEMENT
+   DESIGN REFINEMENT
+========================================= */
+
+/* Project spacing */
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"]) {
+  --crm-border: rgba(190, 105, 135, 0.18);
+  --crm-shadow: rgba(165, 42, 82, 0.08);
+}
+
+/* KPI cards */
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.re-metrics {
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.re-metrics > div {
+  padding: 16px;
+  gap: 10px;
+  border-radius: 12px;
+}
+
+/* Deliverable grid */
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.re-deliverables {
+  gap: 14px !important;
+  margin-bottom: 22px;
+}
+
+/* Compact deliverable cards */
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.meeting-deliverable {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  gap: 0;
+  min-height: 0 !important;
+  height: auto !important;
+  border-radius: 12px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Subtle hover effect */
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.meeting-deliverable:hover {
+  transform: translateY(-4px);
+  border-color: rgba(217, 70, 115, 0.3);
+  box-shadow: 0 8px 24px var(--crm-shadow);
+}
+
+/* Card number and category */
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.meeting-deliverable__top {
+  margin-bottom: 10px;
+}
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.meeting-deliverable__number {
+  font-size: 20px;
+}
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.meeting-deliverable__phase {
+  font-size: 9px;
+  padding: 4px 7px;
+}
+
+/* Remove unnecessary title spacing */
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.meeting-deliverable h3 {
+  font-size: 15px;
+  line-height: 1.4;
+  min-height: 0 !important;
+  margin: 0 0 8px !important;
+}
+
+/* Compact descriptions */
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.meeting-deliverable p {
+  font-size: 12px;
+  line-height: 1.6;
+  min-height: 0 !important;
+  margin: 0 0 14px !important;
+  flex: 0 0 auto !important;
+}
+
+/* Screenshot preview */
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.meeting-deliverable__preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1.85 / 1;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 6px;
+  margin-top: auto;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: #faf7f9;
+  overflow: hidden;
+}
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.meeting-deliverable__preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 4px;
+  transition: transform 0.4s ease;
+}
+
+/* Gentle screenshot zoom */
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.meeting-deliverable__preview:hover img {
+  transform: scale(1.025);
+}
+
+/* =========================================
+   FEATURED HUBSPOT DASHBOARD
+========================================= */
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.re-featured {
+  padding: 20px;
+  margin-bottom: 0;
+}
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.re-featured h3 {
+  font-size: 21px;
+  margin-bottom: 8px !important;
+}
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.re-featured p {
+  font-size: 13px;
+  margin-bottom: 18px !important;
+}
+
+/* Larger browser-style dashboard frame */
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.re-featured .meeting-deliverable__preview {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  aspect-ratio: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  padding: 28px 12px 12px;
+  background: #f5f0f3;
+  border-radius: 10px;
+}
+
+/* Remove old 360px screenshot limit */
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.re-featured .meeting-deliverable__preview img {
+  display: block;
+  width: 100% !important;
+  max-width: 850px !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+  background: #ffffff;
+  margin: 0 auto;
+}
+
+/* =========================================
+   DELIVERABLE FOOTER
+========================================= */
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.meeting-deliverable__footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--crm-border);
+  font-size: 11px;
+}
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.meeting-deliverable__footer a {
+  transition: color 0.2s ease;
+}
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.meeting-deliverable__footer a:hover {
+  color: #d94673;
+}
+
+/* =========================================
+   CHALLENGE / APPROACH / RESULT
+========================================= */
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.inbox-case__details {
+  margin-top: 24px;
+  gap: 14px;
+}
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.inbox-case__details > section {
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+.inbox-case__details p {
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 520px) {
+
+  .re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+  .meeting-deliverable {
+    padding: 12px;
+  }
+
+  .re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+  .re-featured {
+    padding: 14px;
+  }
+
+  .re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+  .re-featured h3 {
+    font-size: 18px;
+  }
+
+  .re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+  .re-featured .meeting-deliverable__preview {
+    padding: 24px 5px 5px;
+  }
+
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+  .meeting-deliverable:hover {
+    transform: none;
+  }
+
+  .re-case:has(img[src*="hubspot-acquisition-dashboard.png"])
+  .meeting-deliverable__preview:hover img {
+    transform: none;
+  }
+
+}
