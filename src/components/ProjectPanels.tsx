@@ -1252,12 +1252,12 @@ export function RealEstatePanel() {
             </div>
 
             <div className="meeting-deliverables re-deliverables">
-              {[
-                realEstateDeliverables[5],
-                ...realEstateDeliverables.filter(
-                  (item) => item.number !== '06'
-                ),
-              ].map((item) => (
+             {[
+  realEstateDeliverables[5],
+  ...realEstateDeliverables.filter(
+    (item) => item.number !== '06'
+  ),
+].map((item, index) => (
                 <article
                   className={`meeting-deliverable ${
                     item.number === '06'
@@ -1267,9 +1267,9 @@ export function RealEstatePanel() {
                   key={item.number}
                 >
                   <div className="meeting-deliverable__top">
-                    <span className="meeting-deliverable__number">
-                      {item.number}
-                    </span>
+                  <span className="meeting-deliverable__number">
+  {String(index + 1).padStart(2, '0')}
+</span>
 
                     <span className="meeting-deliverable__phase">
                       {item.phase}
@@ -1295,16 +1295,22 @@ export function RealEstatePanel() {
                   </a>
 
                   <div className="meeting-deliverable__footer">
-                    <span>{item.tool}</span>
+  <span>{item.tool}</span>
 
-                    <a
-                      href={inboxAsset(item.file)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View screenshot ↗
-                    </a>
-                  </div>
+  <a
+    href={
+      item.number === '06'
+        ? 'https://docs.google.com/spreadsheets/d/1bYVV9aYuxvTMYrt3hHmCLsTlMHI0bswIvlLNEy1qac8/edit?usp=sharing'
+        : inboxAsset(item.file)
+    }
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {item.number === '06'
+      ? 'View Full Workbook ↗'
+      : 'View screenshot ↗'}
+  </a>
+</div>
                 </article>
               ))}
             </div>
