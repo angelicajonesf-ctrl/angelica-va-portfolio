@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState, type ComponentType, type Reac
 import { createPortal } from 'react-dom'
 import { ArrowUpRight, X, CursorClick } from '@/components/slab'
 import { FlowIcon, PlanIcon, GlobeIcon, SparkIcon, DeviceIcon } from './ProjectIcons'
-import { AutomationsPanel } from './ProjectPanels'
+import { AutomationsPanel, RealEstatePanel } from './ProjectPanels'
 import { useIsPhone } from '@/hooks/useMediaQuery'
 
 type Cat = 'work' | 'real' | 'social' | 'sites'
@@ -71,7 +71,66 @@ function WorkflowsPreview() {
 }
 
 
+function RealEstatePreview() {
+  const tasks = [
+    {
+      number: '01',
+      title: 'Property Lead Database',
+      image: 'property-lead-database.png',
+    },
+    {
+      number: '02',
+      title: 'Property Lead Sourcing',
+      image: 'har-property-search.png',
+    },
+    {
+      number: '03',
+      title: 'Property Research',
+      image: 'har-property-details.png',
+    },
+    {
+      number: '04',
+      title: 'Market Value Research',
+      image: 'har-market-value.png',
+    },
+    {
+      number: '05',
+      title: 'High-Priority Leads',
+      image: 'high-priority-leads.png',
+    },
+  ]
 
+  return (
+    <div
+      className="bento__media inbox-task-preview"
+      aria-hidden="true"
+    >
+      <div className="inbox-task-preview__track">
+        {[...tasks, ...tasks].map((task, index) => (
+          <div
+            className="inbox-task-preview__card"
+            key={`${task.number}-${index}`}
+          >
+            <span className="inbox-task-preview__eyebrow">
+              {task.number} / PROPERTY RESEARCH
+            </span>
+
+            <strong>{task.title}</strong>
+
+            <span className="inbox-task-preview__image">
+              <img
+                src={`${import.meta.env.BASE_URL}projects/${task.image}`}
+                alt=""
+                loading="eager"
+                decoding="async"
+              />
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
 const collections = {
  real: ['Lead Generation & Skip Tracing','CRM & Pipeline Management','Cold Calling & Follow-Ups','Property Research','Appointment Setting'],
  social: ['Brand & Content Strategy','Content Calendar','Social Media Graphics','Community Management','Performance Reporting'],
@@ -90,7 +149,16 @@ function ReportingPreview(){return <div className="bento__media pg-dash" aria-hi
 function SOPPreview(){return <div className="bento__media pg-flow" aria-hidden="true">{['Receive request','Process','Review','Complete'].map((t,i)=><span key={t} style={{animationDelay:`${i*1.5}s`}}>0{i+1} · {t}</span>)}</div>}
 const PROJECTS: Project[] = [
  {id:'workflows',cat:'work',title:'Executive & Business Operations',desc:'Practical systems for organized communication and streamlined daily operations.',Icon:FlowIcon,logos:[`${import.meta.env.BASE_URL}icons/gmail.png`],Section:AutomationsPanel,span:2,Preview:WorkflowsPreview},
- {id:'real',cat:'real',title:'Real Estate Operations',desc:'Property research, lead qualification, CRM and acquisition support.',Icon:GlobeIcon,logos:[`${import.meta.env.BASE_URL}icons/propstream.png`],span:2,Preview:()=> <Reel items={collections.real}/>,Section:()=> <PlannedPanel title="Real Estate Operations" items={collections.real}/>},
+{
+  id: 'real',
+  cat: 'real',
+  title: 'Real Estate Operations',
+  desc: 'Strategic lead generation, property research, CRM management and acquisition support.',
+  Icon: GlobeIcon,
+  span: 2,
+  Preview: RealEstatePreview,
+  Section: RealEstatePanel,
+},
  {id:'social',cat:'social',title:'Social Media & Content Support',desc:'Creative content and consistent brand presence.',Icon:SparkIcon,Preview:SocialPreview,Section:()=> <PlannedPanel title="Social Media & Content Support" items={collections.social}/>},
  {id:'reporting',cat:'work',title:'Business Reporting & Analytics',desc:'Clear insights from everyday business data.',Icon:PlanIcon,Preview:ReportingPreview,Section:()=> <PlannedPanel title="Business Reporting & Analytics" items={collections.reporting}/>},
  {id:'sop',cat:'work',title:'SOPs & Workflow Systems',desc:'Structured processes and repeatable systems.',Icon:FlowIcon,Preview:SOPPreview,Section:()=> <PlannedPanel title="SOPs & Workflow Systems" items={collections.sop}/>},
