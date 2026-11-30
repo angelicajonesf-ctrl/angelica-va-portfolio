@@ -532,3 +532,34 @@
 }
   }
 }
+/* =========================================
+   PROJECT GRID — INDEPENDENT ROW HEIGHTS
+========================================= */
+
+@media (min-width: 1100px) {
+
+  .pgrid .portfolio-six {
+    grid-template-rows: 440px 388px !important;
+    height: auto !important;
+  }
+
+  .pgrid .portfolio-six > .bento__card {
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box;
+  }
+
+  .pgrid .portfolio-six > [data-id="real"] .re-preview {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 210px;
+    overflow: visible;
+  }
+
+  .pgrid .portfolio-six > [data-id="real"] .re-preview__stage {
+    height: 190px;
+    min-height: 190px;
+    flex: 0 0 190px;
+  }
+}
