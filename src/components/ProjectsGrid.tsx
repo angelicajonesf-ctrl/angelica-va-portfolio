@@ -155,6 +155,7 @@ const PROJECTS: Project[] = [
   title: 'Real Estate Operations',
   desc: 'Strategic lead generation, property research, CRM management and acquisition support.',
   Icon: GlobeIcon,
+  logos: [`${import.meta.env.BASE_URL}icons/har.png`],
   span: 2,
   Preview: RealEstatePreview,
   Section: RealEstatePanel,
