@@ -94,7 +94,7 @@ const executiveCases = [
       'Without a structured meeting process, important decisions, assigned responsibilities, and deadlines can easily be overlooked.',
     approach:
       'Prepared a leadership meeting agenda, documented key discussions and decisions, created an action item tracker with a visual dashboard, and drafted a follow-up email outlining responsibilities and deadlines.',
-       result:
+    result:
       'A complete meeting coordination workflow designed to improve communication, provide visibility into outstanding tasks, and maintain accountability.',
   },
   {
@@ -122,12 +122,16 @@ const executiveCases = [
     eyebrow: 'Executive Travel Management',
     headline: 'From travel research to',
     highlight: 'executive-ready recommendations.',
-    description: 'A simulated executive business trip to Singapore, covering flight and hotel research, ground transportation, budget analysis and approval planning.',
+    description:
+      'A simulated executive business trip to Singapore, covering flight and hotel research, ground transportation, budget analysis and approval planning.',
     tool: 'Google Sheets · Airline Websites · Hotel Websites · Klook · LTA Singapore',
     shots: [],
-    challenge: 'Balance cost, comfort, scheduling and booking flexibility within a proposed travel budget.',
-    approach: 'Compared three airlines, three hotels and three transportation options, then consolidated the findings into a five-tab workbook with a budget and approval workflow.',
-    result: 'An executive-ready portfolio sample with an estimated budget of ₱93,465.71 and ₱6,534.29 remaining from the proposed ₱100,000 budget. Rates are provisional; no bookings were made.',
+    challenge:
+      'Balance cost, comfort, scheduling and booking flexibility within a proposed travel budget.',
+    approach:
+      'Compared three airlines, three hotels and three transportation options, then consolidated the findings into a five-tab workbook with a budget and approval workflow.',
+    result:
+      'An executive-ready portfolio sample with an estimated budget of ₱93,465.71 and ₱6,534.29 remaining from the proposed ₱100,000 budget. Rates are provisional; no bookings were made.',
   },
 ]
 
@@ -185,14 +189,11 @@ const meetingDeliverables = [
 function MeetingDeliverables() {
   return (
     <div className="meeting-project">
-
       <div className="meeting-project__intro">
         <span className="meeting-project__label">
           THE DELIVERABLES
         </span>
-
         <h3>A complete meeting management workflow.</h3>
-
         <p>
           Leadership Strategy Meeting · May 21, 2026
           · Illustrative portfolio sample
@@ -200,7 +201,6 @@ function MeetingDeliverables() {
       </div>
 
       <div className="meeting-deliverables">
-
         {meetingDeliverables.map((item) => (
           <article
             className="meeting-deliverable"
@@ -210,14 +210,12 @@ function MeetingDeliverables() {
               <span className="meeting-deliverable__number">
                 {item.number}
               </span>
-
               <span className="meeting-deliverable__phase">
                 {item.phase}
               </span>
             </div>
 
             <h3>{item.title}</h3>
-
             <p>{item.description}</p>
 
             <a
@@ -236,7 +234,6 @@ function MeetingDeliverables() {
                 />
               ) : (
                 <div className="meeting-deliverable__document">
-
                   <svg
                     width="48"
                     height="48"
@@ -262,18 +259,14 @@ function MeetingDeliverables() {
                       strokeLinecap="round"
                     />
                   </svg>
-
                   <strong>{item.title}</strong>
-
                   <span>PDF DOCUMENT</span>
-
                 </div>
               )}
             </a>
 
             <div className="meeting-deliverable__footer">
               <span>{item.tool}</span>
-
               <a
                 href={inboxAsset(item.file)}
                 target="_blank"
@@ -282,20 +275,15 @@ function MeetingDeliverables() {
                 {item.action} ↗
               </a>
             </div>
-
           </article>
         ))}
-
       </div>
 
       <div className="meeting-workflow">
-
         <span className="meeting-project__label">
           MEETING MANAGEMENT PROCESS
         </span>
-
         <div className="meeting-workflow__steps">
-
           {['Prepare', 'Document', 'Track', 'Follow up'].map(
             (step, index) => (
               <div
@@ -307,18 +295,16 @@ function MeetingDeliverables() {
               </div>
             )
           )}
-
         </div>
-
       </div>
-
     </div>
   )
 }
 
 /* ========================================
-   EXECUTIVE PROJECT PANEL
+   DOCUMENT MANAGEMENT
 ======================================== */
+
 const dmsDeliverables = [
   {
     number: '01',
@@ -375,14 +361,11 @@ const dmsDeliverables = [
 function DMSDeliverables() {
   return (
     <div className="meeting-project dms-project">
-
       <div className="meeting-project__intro">
         <span className="meeting-project__label">
           THE DELIVERABLES
         </span>
-
         <h3>A complete document management system.</h3>
-
         <p>
           Summit Business Solutions · May 2026
           · Illustrative portfolio sample
@@ -390,7 +373,6 @@ function DMSDeliverables() {
       </div>
 
       <div className="meeting-deliverables">
-
         {dmsDeliverables.map((item) => (
           <article
             className="meeting-deliverable"
@@ -400,14 +382,12 @@ function DMSDeliverables() {
               <span className="meeting-deliverable__number">
                 {item.number}
               </span>
-
               <span className="meeting-deliverable__phase">
                 {item.phase}
               </span>
             </div>
 
             <h3>{item.title}</h3>
-
             <p>{item.description}</p>
 
             <a
@@ -427,7 +407,6 @@ function DMSDeliverables() {
 
             <div className="meeting-deliverable__footer">
               <span>{item.tool}</span>
-
               <a
                 href={inboxAsset(item.file)}
                 target="_blank"
@@ -436,20 +415,16 @@ function DMSDeliverables() {
                 {item.action} ↗
               </a>
             </div>
-
           </article>
         ))}
-
       </div>
 
       <div className="meeting-workflow">
-
         <span className="meeting-project__label">
           DOCUMENT MANAGEMENT PROCESS
         </span>
 
         <div className="meeting-workflow__steps">
-
           {[
             'Organize',
             'Standardize',
@@ -465,97 +440,190 @@ function DMSDeliverables() {
               <strong>{step}</strong>
             </div>
           ))}
-
         </div>
-
       </div>
-
     </div>
   )
 }
+
+/* ========================================
+   TRAVEL MANAGEMENT
+======================================== */
+
 const travelDeliverables = [
   {
-    "number": "01",
-    "phase": "PLAN",
-    "title": "Travel Requirements",
-    "file": "travel-requirements.png",
-    "description": "Trip objectives, dates, preferences and proposed budget."
+    number: '01',
+    phase: 'PLAN',
+    title: 'Travel Requirements',
+    file: 'travel-requirements.png',
+    description:
+      'Trip objectives, dates, preferences and proposed budget.',
   },
   {
-    "number": "02",
-    "phase": "COMPARE",
-    "title": "Flight Comparison",
-    "file": "flight-comparison.png",
-    "description": "Airline schedules, fares, baggage and booking conditions."
+    number: '02',
+    phase: 'COMPARE',
+    title: 'Flight Comparison',
+    file: 'flight-comparison.png',
+    description:
+      'Airline schedules, fares, baggage and booking conditions.',
   },
   {
-    "number": "03",
-    "phase": "RESEARCH",
-    "title": "Hotel Comparison",
-    "file": "hotel-comparison.png",
-    "description": "Accommodation options, amenities, rates and policies."
+    number: '03',
+    phase: 'RESEARCH',
+    title: 'Hotel Comparison',
+    file: 'hotel-comparison.png',
+    description:
+      'Accommodation options, amenities, rates and policies.',
   },
   {
-    "number": "04",
-    "phase": "COORDINATE",
-    "title": "Ground Transportation",
-    "file": "ground-transportation.png",
-    "description": "Private transfers, taxi and MRT options."
+    number: '04',
+    phase: 'COORDINATE',
+    title: 'Ground Transportation',
+    file: 'ground-transportation.png',
+    description:
+      'Private transfers, taxi and MRT options.',
   },
   {
-    "number": "05",
-    "phase": "RECOMMEND",
-    "title": "Executive Recommendation",
-    "file": "travel-recommendation.png",
-    "description": "Consolidated arrangements, estimated budget and approval requirements."
-  }
+    number: '05',
+    phase: 'RECOMMEND',
+    title: 'Executive Recommendation',
+    file: 'travel-recommendation.png',
+    description:
+      'Consolidated arrangements, estimated budget and approval requirements.',
+  },
 ]
 
 function TravelDeliverables() {
   return (
     <div className="meeting-project dms-project">
       <div className="meeting-project__intro">
-        <span className="meeting-project__label">THE DELIVERABLES</span>
+        <span className="meeting-project__label">
+          THE DELIVERABLES
+        </span>
+
         <h3>A complete executive travel planning workbook.</h3>
-        <p>Singapore · January 18–21, 2027 · Illustrative portfolio sample</p>
+
+        <p>
+          Singapore · January 18–21, 2027
+          · Illustrative portfolio sample
+        </p>
+
         <div className="travel-summary">
           <div className="travel-summary__metrics">
-            <div><span>Proposed budget</span><strong>₱100,000</strong></div>
-            <div><span>Estimated cost</span><strong>₱93,465.71</strong></div>
-            <div><span>Remaining budget</span><strong>₱6,534.29</strong></div>
+            <div>
+              <span>Proposed budget</span>
+              <strong>₱100,000</strong>
+            </div>
+            <div>
+              <span>Estimated cost</span>
+              <strong>₱93,465.71</strong>
+            </div>
+            <div>
+              <span>Remaining budget</span>
+              <strong>₱6,534.29</strong>
+            </div>
           </div>
+
           <div className="travel-summary__workbook">
-            <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path fill="#188038" d="M4 2h11l5 5v15H4z"/><path fill="#81c995" d="M15 2v5h5z"/><path fill="none" stroke="#fff" strokeWidth="1.2" d="M7 10h10v8H7zM7 14h10M12 10v8"/></svg>
-            <div><strong>Executive Travel Workbook</strong><p>Google Sheets · 5 worksheets</p></div>
-            <a className="travel-summary__button" href="https://docs.google.com/spreadsheets/d/16UBjmdDaffoyApL04LlgQb2RBMcOu4tLLPqR0Ni4UXU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">View Full Project <span aria-hidden="true">↗</span></a>
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path fill="#188038" d="M4 2h11l5 5v15H4z" />
+              <path fill="#81c995" d="M15 2v5h5z" />
+              <path
+                fill="none"
+                stroke="#fff"
+                strokeWidth="1.2"
+                d="M7 10h10v8H7zM7 14h10M12 10v8"
+              />
+            </svg>
+
+            <div>
+              <strong>Executive Travel Workbook</strong>
+              <p>Google Sheets · 5 worksheets</p>
+            </div>
+
+            <a
+              className="travel-summary__button"
+              href="https://docs.google.com/spreadsheets/d/16UBjmdDaffoyApL04LlgQb2RBMcOu4tLLPqR0Ni4UXU/edit?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Full Project <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
       </div>
+
       <div className="meeting-deliverables">
         {travelDeliverables.map((item) => (
-          <article className="meeting-deliverable" key={item.number}>
+          <article
+            className="meeting-deliverable"
+            key={item.number}
+          >
             <div className="meeting-deliverable__top">
-              <span className="meeting-deliverable__number">{item.number}</span>
-              <span className="meeting-deliverable__phase">{item.phase}</span>
+              <span className="meeting-deliverable__number">
+                {item.number}
+              </span>
+              <span className="meeting-deliverable__phase">
+                {item.phase}
+              </span>
             </div>
+
             <h3>{item.title}</h3>
             <p>{item.description}</p>
-            <a className="meeting-deliverable__preview" href={inboxAsset(item.file)} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.title} in a new tab`}>
-              <img src={inboxAsset(item.file)} alt={item.title} loading="lazy" decoding="async" />
+
+            <a
+              className="meeting-deliverable__preview"
+              href={inboxAsset(item.file)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${item.title} in a new tab`}
+            >
+              <img
+                src={inboxAsset(item.file)}
+                alt={item.title}
+                loading="lazy"
+                decoding="async"
+              />
             </a>
+
             <div className="meeting-deliverable__footer">
               <span>Google Sheets</span>
-              <a href={inboxAsset(item.file)} target="_blank" rel="noopener noreferrer">View screenshot ↗</a>
+              <a
+                href={inboxAsset(item.file)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View screenshot ↗
+              </a>
             </div>
           </article>
         ))}
       </div>
+
       <div className="meeting-workflow">
-        <span className="meeting-project__label">TRAVEL MANAGEMENT PROCESS</span>
+        <span className="meeting-project__label">
+          TRAVEL MANAGEMENT PROCESS
+        </span>
+
         <div className="meeting-workflow__steps">
-          {['Plan', 'Compare', 'Research', 'Coordinate', 'Recommend'].map((step, index) => (
-            <div className="meeting-workflow__step" key={step}>
-              <span>{`0${index + 1}`}</span><strong>{step}</strong>
+          {[
+            'Plan',
+            'Compare',
+            'Research',
+            'Coordinate',
+            'Recommend',
+          ].map((step, index) => (
+            <div
+              className="meeting-workflow__step"
+              key={step}
+            >
+              <span>{`0${index + 1}`}</span>
+              <strong>{step}</strong>
             </div>
           ))}
         </div>
@@ -564,13 +632,16 @@ function TravelDeliverables() {
   )
 }
 
+/* ========================================
+   EXECUTIVE PROJECT PANEL
+======================================== */
+
 export function AutomationsPanel() {
   const [activeCase, setActiveCase] = useState(0)
   const project = executiveCases[activeCase]
 
   return (
     <div className="ppanel ppanel--window inbox-window">
-
       <div className="ppanel__bar">
         <span className="ppanel__dots" aria-hidden="true">
           <i />
@@ -585,8 +656,6 @@ export function AutomationsPanel() {
           {' / case studies'}
         </span>
       </div>
-
-      {/* PROJECT NAVIGATION */}
 
       <nav
         className="executive-case-tabs"
@@ -605,17 +674,13 @@ export function AutomationsPanel() {
             <span className="executive-case-tab__number">
               {item.number}
             </span>
-
             <span>{item.title}</span>
           </button>
         ))}
       </nav>
 
-      {/* CASE STUDY */}
-
       <div className="inbox-gallery" key={project.id}>
         <article className="inbox-case executive-case-content">
-
           <header className="inbox-case__header">
             <span className="inbox-case__eyebrow">
               {project.number} / {project.eyebrow}
@@ -629,22 +694,13 @@ export function AutomationsPanel() {
             <p>{project.description}</p>
           </header>
 
-          {/* PROJECT-SPECIFIC CONTENT */}
-
           {project.id === 'meeting' ? (
-
-  <MeetingDeliverables />
-
-) : project.id === 'dms' ? (
-
-  <DMSDeliverables />
-
-) : project.id === 'travel' ? (
-
-  <TravelDeliverables />
-
-) : (
-
+            <MeetingDeliverables />
+          ) : project.id === 'dms' ? (
+            <DMSDeliverables />
+          ) : project.id === 'travel' ? (
+            <TravelDeliverables />
+          ) : (
             <div className="inbox-case__comparison">
               {project.shots.map((shot) => (
                 <figure
@@ -673,10 +729,7 @@ export function AutomationsPanel() {
                 </figure>
               ))}
             </div>
-
           )}
-
-          {/* CASE STUDY DETAILS */}
 
           <div className="inbox-case__details">
             <section>
@@ -697,9 +750,11 @@ export function AutomationsPanel() {
 
           <footer className="inbox-case__footer">
             <span>
-             {project.id === 'meeting' || project.id === 'dms' || project.id === 'travel'
-  ? 'Tools: '
-  : 'Tool: '}
+              {project.id === 'meeting' ||
+              project.id === 'dms' ||
+              project.id === 'travel'
+                ? 'Tools: '
+                : 'Tool: '}
               {project.tool}
             </span>
 
@@ -707,7 +762,6 @@ export function AutomationsPanel() {
               {project.number} / {project.title}
             </span>
           </footer>
-
         </article>
       </div>
     </div>
@@ -787,7 +841,6 @@ export function AppsWindow() {
     </SectionWindow>
   )
 }
-
 
 /* ========================================
    REAL ESTATE OPERATIONS
@@ -938,22 +991,10 @@ function ResearchMetrics() {
   }, [])
 
   const metrics = [
-    {
-      label: 'Total Property Leads',
-      value: 50,
-    },
-    {
-      label: 'High Priority',
-      value: 17,
-    },
-    {
-      label: 'Recorded Active',
-      value: 43,
-    },
-    {
-      label: 'Needs Review',
-      value: 47,
-    },
+    { label: 'Total Property Leads', value: 50 },
+    { label: 'High Priority', value: 17 },
+    { label: 'Recorded Active', value: 43 },
+    { label: 'Needs Review', value: 47 },
   ]
 
   return (
@@ -961,7 +1002,6 @@ function ResearchMetrics() {
       {metrics.map((item) => (
         <div key={item.label}>
           <span>{item.label}</span>
-
           <strong aria-label={String(item.value)}>
             {Math.round(item.value * progress)}
           </strong>
@@ -1000,9 +1040,7 @@ function ResearchWorkflow() {
 
   return (
     <section className="re-workflow">
-
       <div className="re-workflow-head">
-
         <span className="meeting-project__label">
           PROPERTY RESEARCH WORKFLOW
         </span>
@@ -1013,13 +1051,11 @@ function ResearchWorkflow() {
         >
           {paused ? 'Play' : 'Pause'}
         </button>
-
       </div>
 
       <h3>From discovery to prioritization.</h3>
 
       <div className="re-steps">
-
         <div className="re-rail" aria-hidden="true">
           <i
             style={{
@@ -1046,7 +1082,6 @@ function ResearchWorkflow() {
             }}
           >
             <span className="re-node">
-
               <svg
                 viewBox="0 0 24 24"
                 width="22"
@@ -1060,18 +1095,14 @@ function ResearchWorkflow() {
               >
                 <path d={step[3]} />
               </svg>
-
             </span>
 
             <strong>{step[0]}</strong>
-
           </button>
         ))}
-
       </div>
 
       <div className="re-step-detail">
-
         <span>
           {String(active + 1).padStart(2, '0')}
         </span>
@@ -1080,22 +1111,16 @@ function ResearchWorkflow() {
           <strong>{researchSteps[active][1]}</strong>
           <p>{researchSteps[active][2]}</p>
         </div>
-
       </div>
 
       <div className="re-dots" aria-hidden="true">
-
         {researchSteps.map((_, i) => (
           <i
             key={i}
-            className={
-              i === active ? 'is-active' : ''
-            }
+            className={i === active ? 'is-active' : ''}
           />
         ))}
-
       </div>
-
     </section>
   )
 }
@@ -1107,7 +1132,6 @@ function ResearchWorkflow() {
 function ResearchTools() {
   return (
     <span className="re-tools">
-
       <span>Tools:</span>
 
       <span className="re-tool-har">
@@ -1119,7 +1143,6 @@ function ResearchTools() {
       </span>
 
       <span className="re-tool-sheets">
-
         <svg
           width="18"
           height="18"
@@ -1130,12 +1153,10 @@ function ResearchTools() {
             fill="#188038"
             d="M4 2h11l5 5v15H4z"
           />
-
           <path
             fill="#81c995"
             d="M15 2v5h5z"
           />
-
           <path
             fill="none"
             stroke="#fff"
@@ -1144,9 +1165,7 @@ function ResearchTools() {
         </svg>
 
         Google Sheets
-
       </span>
-
     </span>
   )
 }
@@ -1158,11 +1177,7 @@ function ResearchTools() {
 export function RealEstatePanel() {
   return (
     <div className="ppanel ppanel--window inbox-window">
-
-      {/* WINDOW HEADER */}
-
       <div className="ppanel__bar">
-
         <span
           className="ppanel__dots"
           aria-hidden="true"
@@ -1173,30 +1188,22 @@ export function RealEstatePanel() {
         </span>
 
         <span className="ppanel__url">
-
           <span className="ppanel__url-host">
             Real Estate Operations
           </span>
-
           {' / case studies'}
-
         </span>
-
       </div>
-
-      {/* PROJECT NAVIGATION */}
 
       <nav
         className="executive-case-tabs"
         aria-label="Real estate projects"
       >
-
         <button
           type="button"
           className="executive-case-tab is-active"
           aria-pressed={true}
         >
-
           <span className="executive-case-tab__number">
             01
           </span>
@@ -1204,21 +1211,12 @@ export function RealEstatePanel() {
           <span>
             Lead Generation & Property Research
           </span>
-
         </button>
-
       </nav>
 
-      {/* CASE STUDY CONTENT */}
-
       <div className="inbox-gallery">
-
         <article className="inbox-case executive-case-content re-case">
-
-          {/* PROJECT INTRODUCTION */}
-
           <header className="inbox-case__header">
-
             <span className="inbox-case__eyebrow">
               01 / Lead Generation & Property Research
             </span>
@@ -1234,15 +1232,10 @@ export function RealEstatePanel() {
               organize and prioritize property leads
               to support investment and acquisition teams.
             </p>
-
           </header>
 
-          {/* PROJECT DELIVERABLES */}
-
           <div className="meeting-project re-project">
-
             <div className="meeting-project__intro">
-
               <span className="meeting-project__label">
                 THE DELIVERABLES
               </span>
@@ -1255,23 +1248,16 @@ export function RealEstatePanel() {
                 Houston, Texas · Property Research · November 2026
               </p>
 
-              {/* ANIMATED KPI METRICS */}
-
               <ResearchMetrics />
-
             </div>
 
-            {/* MASTER DATABASE + 3 BY 2 GRID */}
-
             <div className="meeting-deliverables re-deliverables">
-
               {[
                 realEstateDeliverables[5],
                 ...realEstateDeliverables.filter(
                   (item) => item.number !== '06'
                 ),
               ].map((item) => (
-
                 <article
                   className={`meeting-deliverable ${
                     item.number === '06'
@@ -1280,9 +1266,7 @@ export function RealEstatePanel() {
                   }`}
                   key={item.number}
                 >
-
                   <div className="meeting-deliverable__top">
-
                     <span className="meeting-deliverable__number">
                       {item.number}
                     </span>
@@ -1290,11 +1274,9 @@ export function RealEstatePanel() {
                     <span className="meeting-deliverable__phase">
                       {item.phase}
                     </span>
-
                   </div>
 
                   <h3>{item.title}</h3>
-
                   <p>{item.description}</p>
 
                   <a
@@ -1304,18 +1286,15 @@ export function RealEstatePanel() {
                     rel="noopener noreferrer"
                     aria-label={`Open ${item.title} in a new tab`}
                   >
-
                     <img
                       src={inboxAsset(item.file)}
                       alt={item.title}
                       loading="lazy"
                       decoding="async"
                     />
-
                   </a>
 
                   <div className="meeting-deliverable__footer">
-
                     <span>{item.tool}</span>
 
                     <a
@@ -1325,27 +1304,16 @@ export function RealEstatePanel() {
                     >
                       View screenshot ↗
                     </a>
-
                   </div>
-
                 </article>
-
               ))}
-
             </div>
 
-            {/* ANIMATED WORKFLOW */}
-
             <ResearchWorkflow />
-
           </div>
 
-          {/* CHALLENGE, APPROACH & RESULT */}
-
           <div className="inbox-case__details">
-
             <section>
-
               <h3>The challenge</h3>
 
               <p>
@@ -1355,11 +1323,9 @@ export function RealEstatePanel() {
                 time reviewing scattered listings and
                 incomplete records.
               </p>
-
             </section>
 
             <section>
-
               <h3>My approach</h3>
 
               <p>
@@ -1370,11 +1336,9 @@ export function RealEstatePanel() {
                 with standardized categories, research
                 statuses and priority levels.
               </p>
-
             </section>
 
             <section className="inbox-case__result">
-
               <h3>The result</h3>
 
               <p>
@@ -1385,15 +1349,10 @@ export function RealEstatePanel() {
                 information is flagged for further research
                 before outreach or acquisition decisions.
               </p>
-
             </section>
-
           </div>
 
-          {/* TOOLS & FOOTER */}
-
           <footer className="inbox-case__footer">
-
             <span>
               <ResearchTools />
             </span>
@@ -1401,251 +1360,16 @@ export function RealEstatePanel() {
             <span>
               01 / Lead Generation & Property Research
             </span>
-
           </footer>
-
-        </article>
-
-      </div>
-
-    </div>
-  )
-}
-
-
-
-export function RealEstatePanel() {
-  return (
-    <div className="ppanel ppanel--window inbox-window">
-
-      <div className="ppanel__bar">
-        <span className="ppanel__dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-
-        <span className="ppanel__url">
-          <span className="ppanel__url-host">
-            Real Estate Operations
-          </span>
-          {' / case studies'}
-        </span>
-      </div>
-
-      <nav
-        className="executive-case-tabs"
-        aria-label="Real estate projects"
-      >
-        <button
-          type="button"
-          className="executive-case-tab is-active"
-          aria-pressed={true}
-        >
-          <span className="executive-case-tab__number">
-            01
-          </span>
-          <span>Lead Generation & Property Research</span>
-        </button>
-      </nav>
-
-      <div className="inbox-gallery">
-        <article className="inbox-case executive-case-content">
-
-          <header className="inbox-case__header">
-            <span className="inbox-case__eyebrow">
-              01 / Lead Generation & Property Research
-            </span>
-
-            <h2>
-              From property listings to{' '}
-              <em>actionable lead intelligence.</em>
-            </h2>
-
-            <p>
-              A structured real estate research workflow
-              demonstrating how I source, research, organize
-              and prioritize property leads to support
-              investment and acquisition teams.
-            </p>
-          </header>
-
-          <div className="meeting-project dms-project">
-
-            <div className="meeting-project__intro">
-              <span className="meeting-project__label">
-                THE DELIVERABLES
-              </span>
-
-              <h3>A structured property lead generation system.</h3>
-
-              <p>
-                Houston, Texas · Property Research · November 2026
-              </p>
-
-              <div className="travel-summary">
-                <div className="travel-summary__metrics">
-
-                  <div>
-                    <span>Total Property Leads</span>
-                    <strong>50</strong>
-                  </div>
-
-                  <div>
-                    <span>High Priority</span>
-                    <strong>17</strong>
-                  </div>
-
-                  <div>
-                    <span>Active Listings</span>
-                    <strong>43</strong>
-                  </div>
-
-                  <div>
-                    <span>Needs Review</span>
-                    <strong>47</strong>
-                  </div>
-
-                </div>
-              </div>
-            </div>
-
-            <div className="meeting-deliverables">
-
-              {realEstateDeliverables.map((item) => (
-                <article
-                  className="meeting-deliverable"
-                  key={item.number}
-                >
-                  <div className="meeting-deliverable__top">
-                    <span className="meeting-deliverable__number">
-                      {item.number}
-                    </span>
-
-                    <span className="meeting-deliverable__phase">
-                      {item.phase}
-                    </span>
-                  </div>
-
-                  <h3>{item.title}</h3>
-
-                  <p>{item.description}</p>
-
-                  <a
-                    className="meeting-deliverable__preview"
-                    href={inboxAsset(item.file)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open ${item.title} in a new tab`}
-                  >
-                    <img
-                      src={inboxAsset(item.file)}
-                      alt={item.title}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </a>
-
-                  <div className="meeting-deliverable__footer">
-                    <span>{item.tool}</span>
-
-                    <a
-                      href={inboxAsset(item.file)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View screenshot ↗
-                    </a>
-                  </div>
-
-                </article>
-              ))}
-
-            </div>
-
-            <div className="meeting-workflow">
-
-              <span className="meeting-project__label">
-                PROPERTY RESEARCH WORKFLOW
-              </span>
-
-              <div className="meeting-workflow__steps">
-
-                {[
-                  'Source',
-                  'Screen',
-                  'Research',
-                  'Cross-check',
-                  'Organize',
-                  'Prioritize',
-                ].map((step, index) => (
-                  <div
-                    className="meeting-workflow__step"
-                    key={step}
-                  >
-                    <span>{`0${index + 1}`}</span>
-                    <strong>{step}</strong>
-                  </div>
-                ))}
-
-              </div>
-            </div>
-          </div>
-
-          <div className="inbox-case__details">
-
-            <section>
-              <h3>The challenge</h3>
-              <p>
-                Real estate acquisition teams need organized
-                property information to identify potential
-                opportunities without spending unnecessary
-                time reviewing scattered listings and
-                incomplete records.
-              </p>
-            </section>
-
-            <section>
-              <h3>My approach</h3>
-              <p>
-                I use targeted property searches, review
-                listing descriptions, cross-check available
-                property information, document market values,
-                and maintain a centralized lead database
-                with standardized categories, research
-                statuses and priority levels.
-              </p>
-            </section>
-
-            <section className="inbox-case__result">
-              <h3>The result</h3>
-              <p>
-                An organized database of 50 property leads,
-                including 43 recorded active listings and
-                17 preliminary high-priority opportunities.
-                Unconfirmed ownership, occupancy and equity
-                information is flagged for further research
-                before outreach or acquisition decisions.
-              </p>
-            </section>
-
-          </div>
-
-          <footer className="inbox-case__footer">
-            <span>
-              Tools: HAR.com · Coldwell Banker · Google Sheets
-            </span>
-
-            <span>
-              01 / Lead Generation & Property Research
-            </span>
-          </footer>
-
         </article>
       </div>
     </div>
   )
 }
+
+/* ========================================
+   PLAN PANEL
+======================================== */
 
 export function PlanPanel() {
   return (
@@ -1662,6 +1386,10 @@ export function PlanPanel() {
     </div>
   )
 }
+
+/* ========================================
+   FEATURED PROJECT BUILDS
+======================================== */
 
 type Build = {
   id: string
@@ -1723,6 +1451,10 @@ export const WorkflowPanel = () => (
   <BuildPanel build={BUILDS[2]} />
 )
 
+/* ========================================
+   FRAME BAR
+======================================== */
+
 function FrameBar({
   host,
   path,
@@ -1751,6 +1483,10 @@ function FrameBar({
   )
 }
 
+/* ========================================
+   LIVE FRAME
+======================================== */
+
 const FRAME_DELAY_MS = 440
 
 function LiveFrame({
@@ -1774,7 +1510,6 @@ function LiveFrame({
 
   return (
     <div className="ppanel__stage">
-
       {!ready && (
         <div
           className="ppanel__skeleton"
@@ -1792,7 +1527,6 @@ function LiveFrame({
           data-ready={ready ? 'true' : 'false'}
         />
       )}
-
     </div>
   )
 }
