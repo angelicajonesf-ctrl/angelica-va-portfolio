@@ -788,6 +788,309 @@ export function AppsWindow() {
   )
 }
 
+/* ========================================
+   REAL ESTATE OPERATIONS
+======================================== */
+
+const realEstateDeliverables = [
+  {
+    number: '01',
+    phase: 'SOURCE',
+    title: 'Property Lead Sourcing',
+    file: 'har-property-search.png',
+    tool: 'HAR.com',
+    description:
+      'Targeted property searches using location, price range, property type, listing availability and listing recency.',
+  },
+  {
+    number: '02',
+    phase: 'SCREEN',
+    title: 'Property Listing Review',
+    file: 'har-property-listing.png',
+    tool: 'HAR.com',
+    description:
+      'Initial screening of property listings, asking prices, property conditions and potential investment opportunities.',
+  },
+  {
+    number: '03',
+    phase: 'RESEARCH',
+    title: 'Detailed Property Research',
+    file: 'har-property-details.png',
+    tool: 'HAR.com',
+    description:
+      'Collection of MLS information, property specifications, lot size, construction details and listing descriptions.',
+  },
+  {
+    number: '04',
+    phase: 'ANALYZE',
+    title: 'Market Value & Tax Research',
+    file: 'har-market-value.png',
+    tool: 'HAR.com',
+    description:
+      'Review of historical county market values, tax assessments and property tax information to support preliminary screening.',
+  },
+  {
+    number: '05',
+    phase: 'CROSS-CHECK',
+    title: 'Cross-Platform Property Research',
+    file: 'coldwell-property-research.png',
+    tool: 'Coldwell Banker',
+    description:
+      'Comparison of listing information across real estate platforms, including property specifications and parcel identification.',
+  },
+  {
+    number: '06',
+    phase: 'ORGANIZE',
+    title: 'Master Property Lead Database',
+    file: 'property-lead-database.png',
+    tool: 'Google Sheets',
+    description:
+      'A centralized database of 50 property records with source links, ownership fields, listing statuses, research notes and lead priorities.',
+  },
+  {
+    number: '07',
+    phase: 'PRIORITIZE',
+    title: 'High-Priority Lead Shortlist',
+    file: 'high-priority-leads.png',
+    tool: 'Google Sheets',
+    description:
+      'A filtered shortlist of 17 preliminary high-priority property leads for further qualification and ownership verification.',
+  },
+]
+
+export function RealEstatePanel() {
+  return (
+    <div className="ppanel ppanel--window inbox-window">
+
+      <div className="ppanel__bar">
+        <span className="ppanel__dots" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+
+        <span className="ppanel__url">
+          <span className="ppanel__url-host">
+            Real Estate Operations
+          </span>
+          {' / case studies'}
+        </span>
+      </div>
+
+      <nav
+        className="executive-case-tabs"
+        aria-label="Real estate projects"
+      >
+        <button
+          type="button"
+          className="executive-case-tab is-active"
+          aria-pressed={true}
+        >
+          <span className="executive-case-tab__number">
+            01
+          </span>
+          <span>Lead Generation & Property Research</span>
+        </button>
+      </nav>
+
+      <div className="inbox-gallery">
+        <article className="inbox-case executive-case-content">
+
+          <header className="inbox-case__header">
+            <span className="inbox-case__eyebrow">
+              01 / Lead Generation & Property Research
+            </span>
+
+            <h2>
+              From property listings to{' '}
+              <em>actionable lead intelligence.</em>
+            </h2>
+
+            <p>
+              A structured real estate research workflow
+              demonstrating how I source, research, organize
+              and prioritize property leads to support
+              investment and acquisition teams.
+            </p>
+          </header>
+
+          <div className="meeting-project dms-project">
+
+            <div className="meeting-project__intro">
+              <span className="meeting-project__label">
+                THE DELIVERABLES
+              </span>
+
+              <h3>A structured property lead generation system.</h3>
+
+              <p>
+                Houston, Texas · Property Research · November 2026
+              </p>
+
+              <div className="travel-summary">
+                <div className="travel-summary__metrics">
+
+                  <div>
+                    <span>Total Property Leads</span>
+                    <strong>50</strong>
+                  </div>
+
+                  <div>
+                    <span>High Priority</span>
+                    <strong>17</strong>
+                  </div>
+
+                  <div>
+                    <span>Active Listings</span>
+                    <strong>43</strong>
+                  </div>
+
+                  <div>
+                    <span>Needs Review</span>
+                    <strong>47</strong>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <div className="meeting-deliverables">
+
+              {realEstateDeliverables.map((item) => (
+                <article
+                  className="meeting-deliverable"
+                  key={item.number}
+                >
+                  <div className="meeting-deliverable__top">
+                    <span className="meeting-deliverable__number">
+                      {item.number}
+                    </span>
+
+                    <span className="meeting-deliverable__phase">
+                      {item.phase}
+                    </span>
+                  </div>
+
+                  <h3>{item.title}</h3>
+
+                  <p>{item.description}</p>
+
+                  <a
+                    className="meeting-deliverable__preview"
+                    href={inboxAsset(item.file)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${item.title} in a new tab`}
+                  >
+                    <img
+                      src={inboxAsset(item.file)}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+
+                  <div className="meeting-deliverable__footer">
+                    <span>{item.tool}</span>
+
+                    <a
+                      href={inboxAsset(item.file)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View screenshot ↗
+                    </a>
+                  </div>
+
+                </article>
+              ))}
+
+            </div>
+
+            <div className="meeting-workflow">
+
+              <span className="meeting-project__label">
+                PROPERTY RESEARCH WORKFLOW
+              </span>
+
+              <div className="meeting-workflow__steps">
+
+                {[
+                  'Source',
+                  'Screen',
+                  'Research',
+                  'Cross-check',
+                  'Organize',
+                  'Prioritize',
+                ].map((step, index) => (
+                  <div
+                    className="meeting-workflow__step"
+                    key={step}
+                  >
+                    <span>{`0${index + 1}`}</span>
+                    <strong>{step}</strong>
+                  </div>
+                ))}
+
+              </div>
+            </div>
+          </div>
+
+          <div className="inbox-case__details">
+
+            <section>
+              <h3>The challenge</h3>
+              <p>
+                Real estate acquisition teams need organized
+                property information to identify potential
+                opportunities without spending unnecessary
+                time reviewing scattered listings and
+                incomplete records.
+              </p>
+            </section>
+
+            <section>
+              <h3>My approach</h3>
+              <p>
+                I use targeted property searches, review
+                listing descriptions, cross-check available
+                property information, document market values,
+                and maintain a centralized lead database
+                with standardized categories, research
+                statuses and priority levels.
+              </p>
+            </section>
+
+            <section className="inbox-case__result">
+              <h3>The result</h3>
+              <p>
+                An organized database of 50 property leads,
+                including 43 recorded active listings and
+                17 preliminary high-priority opportunities.
+                Unconfirmed ownership, occupancy and equity
+                information is flagged for further research
+                before outreach or acquisition decisions.
+              </p>
+            </section>
+
+          </div>
+
+          <footer className="inbox-case__footer">
+            <span>
+              Tools: HAR.com · Coldwell Banker · Google Sheets
+            </span>
+
+            <span>
+              01 / Lead Generation & Property Research
+            </span>
+          </footer>
+
+        </article>
+      </div>
+    </div>
+  )
+}
+
 export function PlanPanel() {
   return (
     <div className="ppanel ppanel--frame">
