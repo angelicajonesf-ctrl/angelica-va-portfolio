@@ -1242,7 +1242,31 @@ function CRMCase() {
         <section><h3>My approach</h3><p>Configured a dedicated HubSpot acquisition pipeline, mapped spreadsheet fields, imported records, created filtered views, documented research and assigned verification tasks.</p></section>
         <section className="inbox-case__result"><h3>The result</h3><p>50 records imported with zero import errors, 17 preliminary high-priority leads, 47 records under review and two pending research tasks. Ownership verification and outreach remain outstanding.</p></section>
       </div>
-      <footer className="inbox-case__footer"><span>Tools: HubSpot · Google Sheets</span><span>02 / CRM & Pipeline Management</span></footer>
+      <footer className="inbox-case__footer"><span><span className="crm-tools">
+  <span>Tools:</span>
+
+  <span className="crm-tool-hubspot">
+    HubSpot
+  </span>
+
+  <span className="crm-tool-sheets">
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path fill="#188038" d="M4 2h11l5 5v15H4z" />
+      <path fill="#81c995" d="M15 2v5h5z" />
+      <path
+        fill="none"
+        stroke="#fff"
+        d="M7 10h10v8H7zM7 14h10M12 10v8"
+      />
+    </svg>
+    Google Sheets
+  </span>
+</span></span><span>02 / CRM & Pipeline Management</span></footer>
     </article>
   )
 }
