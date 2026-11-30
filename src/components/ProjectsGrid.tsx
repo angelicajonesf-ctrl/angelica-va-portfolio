@@ -71,66 +71,106 @@ function WorkflowsPreview() {
 }
 
 
+
 function RealEstatePreview() {
-  const tasks = [
+  const slides = [
     {
-      number: '01',
       title: 'Property Lead Database',
       image: 'property-lead-database.png',
     },
     {
-      number: '02',
       title: 'Property Lead Sourcing',
       image: 'har-property-search.png',
     },
     {
-      number: '03',
       title: 'Property Research',
       image: 'har-property-details.png',
     },
     {
-      number: '04',
       title: 'Market Value Research',
       image: 'har-market-value.png',
     },
     {
-      number: '05',
       title: 'High-Priority Leads',
       image: 'high-priority-leads.png',
     },
   ]
 
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (paused) return
+
+    const timer = window.setInterval(() => {
+      setActive((current) => (current + 1) % slides.length)
+    }, 4000)
+
+    return () => window.clearInterval(timer)
+  }, [paused, slides.length])
+
   return (
     <div
-      className="bento__media inbox-task-preview"
+      className="bento__media re-preview"
       aria-hidden="true"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
     >
-      <div className="inbox-task-preview__track">
-        {[...tasks, ...tasks].map((task, index) => (
-          <div
-            className="inbox-task-preview__card"
-            key={`${task.number}-${index}`}
-          >
-            <span className="inbox-task-preview__eyebrow">
-              {task.number} / PROPERTY RESEARCH
-            </span>
+      <div className="re-preview__stage">
 
-            <strong>{task.title}</strong>
+        {slides.map((slide, index) => {
+          const position =
+            (index - active + slides.length) % slides.length
 
-            <span className="inbox-task-preview__image">
-              <img
-                src={`${import.meta.env.BASE_URL}projects/${task.image}`}
-                alt=""
-                loading="eager"
-                decoding="async"
-              />
-            </span>
+          return (
+            <div
+              key={slide.image}
+              className={`re-preview__slide re-preview__slide--${position}`}
+            >
+              <div className="re-preview__bar">
+                <span className="re-preview__dots">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+
+                <span>{slide.title}</span>
+              </div>
+
+              <div className="re-preview__image">
+                <img
+                  src={`${import.meta.env.BASE_URL}projects/${slide.image}`}
+                  alt=""
+                  decoding="async"
+                />
+              </div>
+            </div>
+          )
+        })}
+
+        <div className="re-preview__badge">
+          <span className="re-preview__badge-icon">✓</span>
+
+          <div>
+            <strong>17 priority leads</strong>
+            <small>Ready for review</small>
           </div>
+        </div>
+
+      </div>
+
+      <div className="re-preview__pagination">
+        {slides.map((slide, index) => (
+          <span
+            key={slide.image}
+            className={index === active ? 'is-active' : ''}
+          />
         ))}
       </div>
     </div>
   )
 }
+
 const collections = {
  real: ['Lead Generation & Skip Tracing','CRM & Pipeline Management','Cold Calling & Follow-Ups','Property Research','Appointment Setting'],
  social: ['Brand & Content Strategy','Content Calendar','Social Media Graphics','Community Management','Performance Reporting'],
