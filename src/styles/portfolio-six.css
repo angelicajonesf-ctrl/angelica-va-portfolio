@@ -1721,3 +1721,48 @@
     gap: 12px;
   }
 }
+/* CRM TOOLS FOOTER — ALIGNMENT FIX */
+
+.crm-tools {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: 18px !important;
+  width: auto !important;
+}
+
+.crm-tools > span {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 7px !important;
+  width: auto !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  font-size: 13px !important;
+}
+
+.crm-tools > span:first-child {
+  color: #70646c !important;
+  font-weight: 400 !important;
+}
+
+.crm-tools .crm-tool-hubspot {
+  color: #e66b42 !important;
+  font-weight: 600 !important;
+}
+
+.crm-tools .crm-tool-sheets {
+  color: #188038 !important;
+  font-weight: 500 !important;
+}
+
+.crm-tools svg {
+  display: inline-block !important;
+  width: 18px !important;
+  height: 18px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+}
