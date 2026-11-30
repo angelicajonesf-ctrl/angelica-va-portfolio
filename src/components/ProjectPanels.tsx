@@ -788,6 +788,7 @@ export function AppsWindow() {
   )
 }
 
+
 /* ========================================
    REAL ESTATE OPERATIONS
 ======================================== */
@@ -857,6 +858,561 @@ const realEstateDeliverables = [
       'A filtered shortlist of 17 preliminary high-priority property leads for further qualification and ownership verification.',
   },
 ]
+
+/* ========================================
+   PROPERTY RESEARCH WORKFLOW DATA
+======================================== */
+
+const researchSteps = [
+  [
+    'Source',
+    'Property Lead Sourcing',
+    'Search targeted listings using location, price range and property type.',
+    'M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12m5 11 6 6',
+  ],
+  [
+    'Screen',
+    'Property Listing Review',
+    'Review asking prices, listing descriptions and potential investment opportunities.',
+    'M5 3h14v18H5z M8 12l3 3 5-6',
+  ],
+  [
+    'Research',
+    'Detailed Property Research',
+    'Collect property specifications, historical market values and tax information.',
+    'M3 10l9-7 9 7v11H3z M9 21v-8h6v8',
+  ],
+  [
+    'Cross-check',
+    'Cross-Platform Research',
+    'Compare available property information across HAR.com and Coldwell Banker.',
+    'M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4',
+  ],
+  [
+    'Organize',
+    'Master Property Lead Database',
+    'Centralize property records, source links, listing statuses and research notes.',
+    'M4 5c0-4 16-4 16 0s-16 4-16 0v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0',
+  ],
+  [
+    'Prioritize',
+    'High-Priority Lead Shortlist',
+    'Identify preliminary high-priority prospects for further qualification and ownership verification.',
+    'M5 22V3c5-5 9 5 15 0v12c-6 5-10-5-15 0',
+  ],
+]
+
+/* ========================================
+   ANIMATED KPI COUNTERS
+======================================== */
+
+function ResearchMetrics() {
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    if (
+      window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches
+    ) {
+      setProgress(1)
+      return
+    }
+
+    let frame = 0
+    const start = performance.now()
+
+    const tick = (now: number) => {
+      const t = Math.min((now - start) / 850, 1)
+
+      setProgress(1 - Math.pow(1 - t, 3))
+
+      if (t < 1) {
+        frame = requestAnimationFrame(tick)
+      }
+    }
+
+    frame = requestAnimationFrame(tick)
+
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  const metrics = [
+    {
+      label: 'Total Property Leads',
+      value: 50,
+    },
+    {
+      label: 'High Priority',
+      value: 17,
+    },
+    {
+      label: 'Recorded Active',
+      value: 43,
+    },
+    {
+      label: 'Needs Review',
+      value: 47,
+    },
+  ]
+
+  return (
+    <div className="re-metrics">
+      {metrics.map((item) => (
+        <div key={item.label}>
+          <span>{item.label}</span>
+
+          <strong aria-label={String(item.value)}>
+            {Math.round(item.value * progress)}
+          </strong>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/* ========================================
+   ANIMATED PROPERTY RESEARCH WORKFLOW
+======================================== */
+
+function ResearchWorkflow() {
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (
+      paused ||
+      window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches
+    ) {
+      return
+    }
+
+    const timer = window.setInterval(() => {
+      setActive(
+        (i) => (i + 1) % researchSteps.length
+      )
+    }, 2600)
+
+    return () => window.clearInterval(timer)
+  }, [paused])
+
+  return (
+    <section className="re-workflow">
+
+      <div className="re-workflow-head">
+
+        <span className="meeting-project__label">
+          PROPERTY RESEARCH WORKFLOW
+        </span>
+
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+        >
+          {paused ? 'Play' : 'Pause'}
+        </button>
+
+      </div>
+
+      <h3>From discovery to prioritization.</h3>
+
+      <div className="re-steps">
+
+        <div className="re-rail" aria-hidden="true">
+          <i
+            style={{
+              width: `${(active / 5) * 100}%`,
+            }}
+          />
+        </div>
+
+        {researchSteps.map((step, i) => (
+          <button
+            type="button"
+            key={step[0]}
+            className={`re-step ${
+              i === active
+                ? 'is-active'
+                : i < active
+                ? 'is-complete'
+                : ''
+            }`}
+            aria-pressed={i === active}
+            onClick={() => {
+              setActive(i)
+              setPaused(true)
+            }}
+          >
+            <span className="re-node">
+
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d={step[3]} />
+              </svg>
+
+            </span>
+
+            <strong>{step[0]}</strong>
+
+          </button>
+        ))}
+
+      </div>
+
+      <div className="re-step-detail">
+
+        <span>
+          {String(active + 1).padStart(2, '0')}
+        </span>
+
+        <div key={active}>
+          <strong>{researchSteps[active][1]}</strong>
+          <p>{researchSteps[active][2]}</p>
+        </div>
+
+      </div>
+
+      <div className="re-dots" aria-hidden="true">
+
+        {researchSteps.map((_, i) => (
+          <i
+            key={i}
+            className={
+              i === active ? 'is-active' : ''
+            }
+          />
+        ))}
+
+      </div>
+
+    </section>
+  )
+}
+
+/* ========================================
+   REAL ESTATE TOOLS
+======================================== */
+
+function ResearchTools() {
+  return (
+    <span className="re-tools">
+
+      <span>Tools:</span>
+
+      <span className="re-tool-har">
+        HAR.com
+      </span>
+
+      <span className="re-tool-cb">
+        Coldwell Banker
+      </span>
+
+      <span className="re-tool-sheets">
+
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            fill="#188038"
+            d="M4 2h11l5 5v15H4z"
+          />
+
+          <path
+            fill="#81c995"
+            d="M15 2v5h5z"
+          />
+
+          <path
+            fill="none"
+            stroke="#fff"
+            d="M7 10h10v8H7zM7 14h10M12 10v8"
+          />
+        </svg>
+
+        Google Sheets
+
+      </span>
+
+    </span>
+  )
+}
+
+/* ========================================
+   REAL ESTATE CASE STUDY PANEL
+======================================== */
+
+export function RealEstatePanel() {
+  return (
+    <div className="ppanel ppanel--window inbox-window">
+
+      {/* WINDOW HEADER */}
+
+      <div className="ppanel__bar">
+
+        <span
+          className="ppanel__dots"
+          aria-hidden="true"
+        >
+          <i />
+          <i />
+          <i />
+        </span>
+
+        <span className="ppanel__url">
+
+          <span className="ppanel__url-host">
+            Real Estate Operations
+          </span>
+
+          {' / case studies'}
+
+        </span>
+
+      </div>
+
+      {/* PROJECT NAVIGATION */}
+
+      <nav
+        className="executive-case-tabs"
+        aria-label="Real estate projects"
+      >
+
+        <button
+          type="button"
+          className="executive-case-tab is-active"
+          aria-pressed={true}
+        >
+
+          <span className="executive-case-tab__number">
+            01
+          </span>
+
+          <span>
+            Lead Generation & Property Research
+          </span>
+
+        </button>
+
+      </nav>
+
+      {/* CASE STUDY CONTENT */}
+
+      <div className="inbox-gallery">
+
+        <article className="inbox-case executive-case-content re-case">
+
+          {/* PROJECT INTRODUCTION */}
+
+          <header className="inbox-case__header">
+
+            <span className="inbox-case__eyebrow">
+              01 / Lead Generation & Property Research
+            </span>
+
+            <h2>
+              From property listings to{' '}
+              <em>actionable lead intelligence.</em>
+            </h2>
+
+            <p>
+              A structured real estate research workflow
+              demonstrating how I source, research,
+              organize and prioritize property leads
+              to support investment and acquisition teams.
+            </p>
+
+          </header>
+
+          {/* PROJECT DELIVERABLES */}
+
+          <div className="meeting-project re-project">
+
+            <div className="meeting-project__intro">
+
+              <span className="meeting-project__label">
+                THE DELIVERABLES
+              </span>
+
+              <h3>
+                A structured property lead generation system.
+              </h3>
+
+              <p>
+                Houston, Texas · Property Research · November 2026
+              </p>
+
+              {/* ANIMATED KPI METRICS */}
+
+              <ResearchMetrics />
+
+            </div>
+
+            {/* MASTER DATABASE + 3 BY 2 GRID */}
+
+            <div className="meeting-deliverables re-deliverables">
+
+              {[
+                realEstateDeliverables[5],
+                ...realEstateDeliverables.filter(
+                  (item) => item.number !== '06'
+                ),
+              ].map((item) => (
+
+                <article
+                  className={`meeting-deliverable ${
+                    item.number === '06'
+                      ? 're-featured'
+                      : ''
+                  }`}
+                  key={item.number}
+                >
+
+                  <div className="meeting-deliverable__top">
+
+                    <span className="meeting-deliverable__number">
+                      {item.number}
+                    </span>
+
+                    <span className="meeting-deliverable__phase">
+                      {item.phase}
+                    </span>
+
+                  </div>
+
+                  <h3>{item.title}</h3>
+
+                  <p>{item.description}</p>
+
+                  <a
+                    className="meeting-deliverable__preview"
+                    href={inboxAsset(item.file)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${item.title} in a new tab`}
+                  >
+
+                    <img
+                      src={inboxAsset(item.file)}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                    />
+
+                  </a>
+
+                  <div className="meeting-deliverable__footer">
+
+                    <span>{item.tool}</span>
+
+                    <a
+                      href={inboxAsset(item.file)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View screenshot ↗
+                    </a>
+
+                  </div>
+
+                </article>
+
+              ))}
+
+            </div>
+
+            {/* ANIMATED WORKFLOW */}
+
+            <ResearchWorkflow />
+
+          </div>
+
+          {/* CHALLENGE, APPROACH & RESULT */}
+
+          <div className="inbox-case__details">
+
+            <section>
+
+              <h3>The challenge</h3>
+
+              <p>
+                Real estate acquisition teams need organized
+                property information to identify potential
+                opportunities without spending unnecessary
+                time reviewing scattered listings and
+                incomplete records.
+              </p>
+
+            </section>
+
+            <section>
+
+              <h3>My approach</h3>
+
+              <p>
+                I use targeted property searches, review
+                listing descriptions, cross-check available
+                property information, document market values,
+                and maintain a centralized lead database
+                with standardized categories, research
+                statuses and priority levels.
+              </p>
+
+            </section>
+
+            <section className="inbox-case__result">
+
+              <h3>The result</h3>
+
+              <p>
+                An organized database of 50 property leads,
+                including 43 recorded active listings and
+                17 preliminary high-priority opportunities.
+                Unconfirmed ownership, occupancy and equity
+                information is flagged for further research
+                before outreach or acquisition decisions.
+              </p>
+
+            </section>
+
+          </div>
+
+          {/* TOOLS & FOOTER */}
+
+          <footer className="inbox-case__footer">
+
+            <span>
+              <ResearchTools />
+            </span>
+
+            <span>
+              01 / Lead Generation & Property Research
+            </span>
+
+          </footer>
+
+        </article>
+
+      </div>
+
+    </div>
+  )
+}
+
+
 
 export function RealEstatePanel() {
   return (
