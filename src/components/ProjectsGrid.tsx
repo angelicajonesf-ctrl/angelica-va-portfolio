@@ -12,27 +12,22 @@ const FILTERS: {key: Cat | 'all'; label: string}[] = [{key:'all',label:'All'},{k
 function WorkflowsPreview() {
   const tasks = [
     {
-      number: '01',
       title: 'Inbox Management',
       image: 'inbox-after.png',
     },
     {
-      number: '02',
       title: 'Calendar Management',
       image: 'calendar-after.png',
     },
-   {
-  number: '03',
-  title: 'Meeting Coordination',
-  image: 'meeting-action-tracker-final.png',
-},
-{
-  number: '04',
-  title: 'Document Management',
-  image: 'dms-dashboard.png',
-},
     {
-      number: '05',
+      title: 'Meeting Coordination',
+      image: 'meeting-action-tracker-final.png',
+    },
+    {
+      title: 'Document Management',
+      image: 'dms-dashboard.png',
+    },
+    {
       title: 'Travel Management',
       image: 'travel-recommendation.png',
     },
@@ -40,25 +35,27 @@ function WorkflowsPreview() {
 
   return (
     <div
-      className="bento__media inbox-task-preview"
+      className="bento__media inbox-task-preview executive-preview"
       aria-hidden="true"
     >
       <div className="inbox-task-preview__track">
         {[...tasks, ...tasks].map((task, index) => (
           <div
             className="inbox-task-preview__card"
-            key={`${task.number}-${index}`}
+            key={`${task.image}-${index}`}
           >
-            <span className="inbox-task-preview__eyebrow">
-              {task.number} / EXECUTIVE SUPPORT
-            </span>
-
-            <strong>{task.title}</strong>
+            <div className="executive-preview__bar">
+              <span className="executive-preview__dots">
+                <i />
+                <i />
+                <i />
+              </span>
+            </div>
 
             <span className="inbox-task-preview__image">
               <img
                 src={`${import.meta.env.BASE_URL}projects/${task.image}`}
-                alt=""
+                alt={task.title}
                 loading="eager"
                 decoding="async"
               />
@@ -69,7 +66,6 @@ function WorkflowsPreview() {
     </div>
   )
 }
-
 
 
 function RealEstatePreview() {
