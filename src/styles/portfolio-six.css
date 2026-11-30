@@ -1683,3 +1683,41 @@
   }
 
 }
+/* ========================================
+   CRM & PIPELINE MANAGEMENT — TOOLS FOOTER
+======================================== */
+
+.crm-tools {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.crm-tools > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.crm-tools .crm-tool-hubspot {
+  color: #ff7a59 !important;
+  font-weight: 600;
+}
+
+.crm-tools .crm-tool-sheets {
+  color: #188038 !important;
+  font-weight: 500;
+}
+
+.crm-tool-sheets svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .crm-tools {
+    gap: 12px;
+  }
+}
