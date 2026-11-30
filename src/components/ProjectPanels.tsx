@@ -959,7 +959,7 @@ const researchSteps = [
    ANIMATED KPI COUNTERS
 ======================================== */
 
-function ResearchMetrics() {
+function ResearchMetrics({ crm = false }: { crm?: boolean }) {
   const [progress, setProgress] = useState(0)
 
   useEffect(() => {
@@ -990,7 +990,12 @@ function ResearchMetrics() {
     return () => cancelAnimationFrame(frame)
   }, [])
 
-  const metrics = [
+  const metrics = crm ? [
+    { label: 'Imported Property Leads', value: 50 },
+    { label: 'High Priority', value: 17 },
+    { label: 'Research & Review', value: 47 },
+    { label: 'Pending Research', value: 2 },
+  ] : [
     { label: 'Total Property Leads', value: 50 },
     { label: 'High Priority', value: 17 },
     { label: 'Recorded Active', value: 43 },
@@ -1174,7 +1179,76 @@ function ResearchTools() {
    REAL ESTATE CASE STUDY PANEL
 ======================================== */
 
+const crmGroups = [
+  { title: 'CRM Setup & Data Management', items: [
+    ['IMPORT', 'Successful Data Import', 'hubspot-import-success.png', 'Imported 50 property records with zero import errors.'],
+    ['ORGANIZE', 'Centralized Deal Database', 'hubspot-deal-database.png', 'Custom property fields, source information and research statuses in one CRM.'],
+    ['TRACK', 'Real Estate Acquisition Pipeline', 'hubspot-acquisition-pipeline.png', 'A dedicated pipeline for monitoring property research and acquisition stages.'],
+  ] },
+  { title: 'Lead Prioritization & Research', items: [
+    ['PRIORITIZE', 'High-Priority Property Leads', 'hubspot-high-priority-leads.png', 'A saved view of 17 preliminary high-priority property records.'],
+    ['REVIEW', 'Property Research & Review', 'hubspot-research-review.png', 'A filtered view of 47 records requiring further review.'],
+    ['DOCUMENT', 'Individual Property Record', 'hubspot-property-record.png', 'Structured property details and research documentation within a deal record.'],
+  ] },
+  { title: 'Task Management & Follow-Up', items: [
+    ['ASSIGN', 'Research Tasks', 'hubspot-research-tasks.png', 'Dedicated research tasks associated with pending property records.'],
+    ['PLAN', 'Research Task Details', 'hubspot-research-task-details.png', 'Documented next actions for property research and verification.'],
+    ['MONITOR', 'Task Management', 'hubspot-task-management.png', 'A centralized view of task priorities, deadlines and progress.'],
+  ] },
+]
+
+function CRMCase() {
+  const card = (item: string[], index: number, featured = false) => (
+    <article key={item[2]} className={`meeting-deliverable ${featured ? 're-featured' : ''}`}>
+      <div className="meeting-deliverable__top">
+        <span className="meeting-deliverable__number">{String(index + 1).padStart(2, '0')}</span>
+        <span className="meeting-deliverable__phase">{item[0]}</span>
+      </div>
+      <h3>{item[1]}</h3><p>{item[3]}</p>
+      <a className="meeting-deliverable__preview" href={inboxAsset(item[2])} target="_blank" rel="noopener noreferrer">
+        <img src={inboxAsset(item[2])} alt={item[1]} loading="lazy" decoding="async" />
+      </a>
+      <div className="meeting-deliverable__footer"><span>HubSpot</span><a href={inboxAsset(item[2])} target="_blank" rel="noopener noreferrer">View screenshot ↗</a></div>
+    </article>
+  )
+  return (
+    <article className="inbox-case executive-case-content re-case">
+      <header className="inbox-case__header">
+        <span className="inbox-case__eyebrow">02 / CRM & Pipeline Management</span>
+        <h2>From property records to <em>organized acquisition pipelines.</em></h2>
+        <p>A practical HubSpot CRM system for organizing property leads, monitoring research progress and coordinating follow-up tasks.</p>
+      </header>
+      <div className="meeting-project re-project">
+        <div className="meeting-project__intro">
+          <span className="meeting-project__label">THE DELIVERABLES</span>
+          <h3>A centralized real estate acquisition CRM.</h3>
+          <p>Houston, Texas · HubSpot CRM · November 2026</p>
+          <ResearchMetrics crm />
+        </div>
+        <div className="meeting-deliverables re-deliverables">
+          {card(['REPORT', 'Real Estate Acquisition Dashboard', 'hubspot-acquisition-dashboard.png', 'A consolidated overview of property records, acquisition stages and research priorities.'], 0, true)}
+        </div>
+        {crmGroups.map((group, i) => (
+          <section key={group.title} style={{ marginTop: '24px' }}>
+            <h3 style={{ marginBottom: '12px' }}>{group.title}</h3>
+            <div className="meeting-deliverables re-deliverables">
+              {group.items.map((item, j) => card(item, 1 + i * 3 + j))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <div className="inbox-case__details">
+        <section><h3>The challenge</h3><p>Property records need a centralized system for tracking research status, lead priorities and outstanding verification tasks.</p></section>
+        <section><h3>My approach</h3><p>Configured a dedicated HubSpot acquisition pipeline, mapped spreadsheet fields, imported records, created filtered views, documented research and assigned verification tasks.</p></section>
+        <section className="inbox-case__result"><h3>The result</h3><p>50 records imported with zero import errors, 17 preliminary high-priority leads, 47 records under review and two pending research tasks. Ownership verification and outreach remain outstanding.</p></section>
+      </div>
+      <footer className="inbox-case__footer"><span>Tools: HubSpot · Google Sheets</span><span>02 / CRM & Pipeline Management</span></footer>
+    </article>
+  )
+}
+
 export function RealEstatePanel() {
+  const [activeCase, setActiveCase] = useState(0)
   return (
     <div className="ppanel ppanel--window inbox-window">
       <div className="ppanel__bar">
@@ -1195,26 +1269,17 @@ export function RealEstatePanel() {
         </span>
       </div>
 
-      <nav
-        className="executive-case-tabs"
-        aria-label="Real estate projects"
-      >
-        <button
-          type="button"
-          className="executive-case-tab is-active"
-          aria-pressed={true}
-        >
-          <span className="executive-case-tab__number">
-            01
-          </span>
-
-          <span>
-            Lead Generation & Property Research
-          </span>
-        </button>
+      <nav className="executive-case-tabs" aria-label="Real estate projects">
+        {['Lead Generation & Property Research', 'CRM & Pipeline Management'].map((title, index) => (
+          <button key={title} type="button" className={`executive-case-tab ${activeCase === index ? 'is-active' : ''}`} aria-pressed={activeCase === index} onClick={() => setActiveCase(index)}>
+            <span className="executive-case-tab__number">{String(index + 1).padStart(2, '0')}</span>
+            <span>{title}</span>
+          </button>
+        ))}
       </nav>
 
-      <div className="inbox-gallery">
+      <div className="inbox-gallery" key={activeCase}>
+        {activeCase === 1 ? <CRMCase /> : (
         <article className="inbox-case executive-case-content re-case">
           <header className="inbox-case__header">
             <span className="inbox-case__eyebrow">
@@ -1368,6 +1433,7 @@ export function RealEstatePanel() {
             </span>
           </footer>
         </article>
+        )}
       </div>
     </div>
   )
