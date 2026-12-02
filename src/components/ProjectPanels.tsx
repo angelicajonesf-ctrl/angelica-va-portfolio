@@ -1354,6 +1354,83 @@ function SellerQualificationCase() {
   )
 }
 
+const appointmentResources = [
+  { title: 'Seller Appointment Scheduling', phase: 'SCHEDULE', file: 'acquisitions-calendar.png', tool: 'Google Calendar', url: '', action: '', description: 'A dedicated Central Time calendar with three practice seller callbacks and one acquisitions appointment.' },
+  { title: 'Acquisitions Appointment Details', phase: 'COORDINATE', file: 'acquisitions-appointment-details.png', tool: 'Google Calendar', url: '', action: '', description: 'A structured appointment record with lead information, discussion objectives and handoff instructions.' },
+  { title: 'Appointment Confirmation & Reminder Templates', phase: 'COMMUNICATE', file: 'appointment-reminder-templates.png', tool: 'Google Docs', url: 'https://docs.google.com/document/d/1rsXZmyZgT80cNLS9CzDcSI0gRXV4sKeJ/edit?usp=sharing', action: 'Read full document', description: 'Five reusable communication templates for confirmations, reminders, rescheduling and missed appointments.' },
+  { title: 'Acquisitions Handoff Brief', phase: 'HANDOFF', file: 'acquisitions-handoff-brief.png', tool: 'Google Docs', url: 'https://docs.google.com/document/d/1vuVztrSYt8T-xmlLUw4uhB8mS6FBeYXK/edit?usp=sharing', action: 'Read handoff brief', description: 'A concise practice lead brief covering seller motivation, property condition, pricing and outstanding verification requirements.' },
+  { title: 'Appointment Coordination Tracker', phase: 'TRACK', file: 'follow-up-appointments.png', tool: 'Google Sheets', url: sellerWorkbook + '1000306966', action: 'Open spreadsheet', description: 'The existing automated follow-up tracker connects practice call records with scheduled callbacks and appointments.' },
+]
+
+function AppointmentCase() {
+  const card = (item: typeof appointmentResources[number], index: number, featured = false) => (
+    <article key={item.file} className={`meeting-deliverable ${featured ? 're-featured' : ''}`}>
+      <div className="meeting-deliverable__top">
+        <span className="meeting-deliverable__number">{String(index + 1).padStart(2, '0')}</span>
+        <span className="meeting-deliverable__phase">{item.phase}</span>
+      </div>
+      <h3>{item.title}</h3>
+      <p>{item.description}</p>
+      <a className="meeting-deliverable__preview" href={inboxAsset(item.file)} target="_blank" rel="noopener noreferrer" aria-label={`View ${item.title} screenshot`}>
+        <img src={inboxAsset(item.file)} alt={item.title} loading="lazy" decoding="async" />
+      </a>
+      <div className="meeting-deliverable__footer" style={{ flexWrap: 'wrap', gap: '8px' }}>
+        <span>{item.tool}</span>
+        <a href={inboxAsset(item.file)} target="_blank" rel="noopener noreferrer">View screenshot ↗</a>
+      </div>
+      {item.url && <a href={item.url} target="_blank" rel="noopener noreferrer" style={{ display: 'block', textAlign: 'center', padding: '10px 12px', marginTop: '10px', borderRadius: '8px', background: '#F4DCE6', color: '#793B55', fontWeight: 600, fontSize: '13px', textDecoration: 'none' }}>{item.action} ↗</a>}
+    </article>
+  )
+  return (
+    <article className="inbox-case executive-case-content re-case">
+      <header className="inbox-case__header">
+        <style>{`.re-case .appointment-support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } @media (max-width: 520px) { .re-case .appointment-support-grid { grid-template-columns: minmax(0, 1fr) !important; } }`}</style>
+        <span className="inbox-case__eyebrow">04 / Appointment Setting & Acquisitions Handoff</span>
+        <h2>From scheduled conversations to <em>seamless acquisitions handoffs.</em></h2>
+        <p>A practical demonstration of seller appointment coordination, professional communication and organized handoffs to an acquisitions team.</p>
+      </header>
+      <div className="meeting-project re-project">
+        <div className="meeting-project__intro">
+          <span className="meeting-project__label">THE DELIVERABLES</span>
+          <h3>A structured appointment coordination system.</h3>
+          <p>Horizon Property Investments · Houston, Texas · Portfolio Demonstration</p>
+          <div className="re-metrics">
+            {[['Practice Events', '4'], ['Seller Callbacks', '3'], ['Practice Appointments', '1'], ['Communication Templates', '5']].map(([label, value]) => (
+              <div key={label}><span>{label}</span><strong>{value}</strong></div>
+            ))}
+          </div>
+        </div>
+        <div className="meeting-deliverables re-deliverables">{card(appointmentResources[0], 0, true)}</div>
+        <section style={{ marginTop: '24px' }}>
+          <h3 style={{ marginBottom: '12px' }}>Appointment Coordination & Handoff</h3>
+          <div className="meeting-deliverables re-deliverables appointment-support-grid">{appointmentResources.slice(1).map((item, i) => card(item, i + 1))}</div>
+        </section>
+      </div>
+      <div className="inbox-case__details">
+        <section><h3>The challenge</h3><p>Acquisitions teams need clear appointment schedules, consistent seller communication and complete lead information before reviewing potential opportunities.</p></section>
+        <section><h3>My approach</h3><p>Organized a dedicated Central Time calendar, prepared reusable confirmation and reminder templates, documented a sample acquisitions handoff and reused the existing follow-up tracker.</p></section>
+        <section className="inbox-case__result"><h3>The result</h3><p>A coordinated practice workflow with three seller callbacks, one acquisitions appointment, five communication templates and a structured handoff brief. No actual sellers were contacted or invited.</p></section>
+      </div>
+      <footer className="inbox-case__footer">
+        <span className="re-tools" style={{ flexWrap: 'wrap' }}>
+          <span>Tools:</span>
+          {[['Google Calendar', '#4285F4'], ['Google Docs', '#4285F4'], ['Google Sheets', '#188038']].map(([name, color]) => (
+            <span key={name} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color, fontWeight: 600 }}>
+              {name === 'Google Calendar' ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#4285F4"/><rect x="6" y="6" width="12" height="12" fill="#fff"/><path fill="#34A853" d="M18 6h4v12h-4z"/><path fill="#FBBC04" d="M6 18h12v4H6z"/><path fill="#EA4335" d="M18 18h4l-4 4z"/><text x="12" y="15" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#4285F4">31</text></svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill={color} d="M4 2h11l5 5v15H4z"/><path fill="#ffffff" opacity=".45" d="M15 2v5h5z"/><path fill="none" stroke="#fff" strokeWidth="1.2" d={name === 'Google Sheets' ? 'M7 10h10v8H7zM7 14h10M12 10v8' : 'M7 11h10M7 14h10M7 17h7'}/></svg>
+              )}
+              {name}
+            </span>
+          ))}
+        </span>
+        <span>04 / Appointment Setting & Acquisitions Handoff</span>
+      </footer>
+    </article>
+  )
+}
+
 export function RealEstatePanel() {
   const [activeCase, setActiveCase] = useState(0)
   return (
@@ -1377,7 +1454,7 @@ export function RealEstatePanel() {
       </div>
 
       <nav className="executive-case-tabs" aria-label="Real estate projects">
-        {['Lead Generation & Property Research', 'CRM & Pipeline Management', 'Cold Calling & Seller Qualification'].map((title, index) => (
+        {['Lead Generation & Property Research', 'CRM & Pipeline Management', 'Cold Calling & Seller Qualification', 'Appointment Setting & Acquisitions Handoff'].map((title, index) => (
           <button key={title} type="button" className={`executive-case-tab ${activeCase === index ? 'is-active' : ''}`} aria-pressed={activeCase === index} onClick={() => setActiveCase(index)}>
             <span className="executive-case-tab__number">{String(index + 1).padStart(2, '0')}</span>
             <span>{title}</span>
@@ -1386,7 +1463,7 @@ export function RealEstatePanel() {
       </nav>
 
       <div className="inbox-gallery" key={activeCase}>
-        {activeCase === 2 ? <SellerQualificationCase /> : activeCase === 1 ? <CRMCase /> : (
+        {activeCase === 3 ? <AppointmentCase /> : activeCase === 2 ? <SellerQualificationCase /> : activeCase === 1 ? <CRMCase /> : (
         <article className="inbox-case executive-case-content re-case">
           <header className="inbox-case__header">
             <span className="inbox-case__eyebrow">
