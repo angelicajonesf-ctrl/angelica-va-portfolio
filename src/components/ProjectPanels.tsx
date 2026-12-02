@@ -1271,6 +1271,89 @@ function CRMCase() {
   )
 }
 
+const sellerWorkbook = 'https://docs.google.com/spreadsheets/d/1vdfUieFtrwBrqT9d-f_jhdhhZKDLSKqa9S__opNSsjE/edit#gid='
+
+const sellerResources = [
+  { title: 'Seller Acquisition Dashboard', phase: 'REPORT', file: 'seller-acquisition-dashboard.png', tool: 'Google Sheets', url: sellerWorkbook + '897582688', action: 'Explore dashboard', description: 'A visual summary of eight practice call records, call outcomes, lead priorities and scheduled follow-ups.' },
+  { title: 'Cold Calling & Seller Qualification Script', phase: 'PREPARE', file: 'cold-calling-script.png', tool: 'Google Docs', url: 'https://docs.google.com/document/d/1h68Ush6Ug3L74uhzxzGFhFUCKcMngv3e/edit?usp=sharing', action: 'Read full script', description: 'A structured guide for opening calls, qualifying sellers, documenting responses and arranging next steps.' },
+  { title: 'Objection Handling Playbook', phase: 'RESPOND', file: 'objection-handling-playbook.png', tool: 'Google Docs', url: 'https://docs.google.com/document/d/13CSupFUbjcDYLISDxI62bFiuFJ9selZq/edit?usp=sharing', action: 'Read full playbook', description: 'Professional responses to common seller objections, with respectful contact and follow-up guidelines.' },
+  { title: 'Seller Qualification Questionnaire', phase: 'QUALIFY', file: 'seller-qualification-form.png', tool: 'Google Forms', url: 'https://docs.google.com/forms/d/e/1FAIpQLSeQvUt47aH-I4fH2uXxrnTgy3fznKdG24BYHUfvPJiUFjPA2w/viewform', action: 'Explore form', description: 'A branching questionnaire for capturing seller responses, property details and recommended next actions.' },
+  { title: 'Form Responses Database', phase: 'CAPTURE', file: 'seller-form-responses.png', tool: 'Google Sheets', url: sellerWorkbook + '2103239048', action: 'View database', description: 'A centralized database connected to Google Forms containing eight practice submissions.' },
+  { title: 'Call Activity Tracker', phase: 'TRACK', file: 'call-activity-tracker.png', tool: 'Google Sheets', url: sellerWorkbook + '1867515974', action: 'Open tracker', description: 'An automated call log with outcomes, lead priorities, qualification statuses and contact metrics.' },
+  { title: 'Follow-Up & Appointments', phase: 'SCHEDULE', file: 'follow-up-appointments.png', tool: 'Google Sheets', url: sellerWorkbook + '1000306966', action: 'View schedule', description: 'A filtered schedule of practice callbacks, appointments and pending follow-up actions.' },
+  { title: 'Qualified Leads Tracker', phase: 'SHORTLIST', file: 'qualified-leads-tracker.png', tool: 'Google Sheets', url: sellerWorkbook + '1452832243', action: 'View shortlist', description: 'An automated shortlist of preliminary qualified and potential leads requiring further verification.' },
+]
+
+function SellerQualificationCase() {
+  const card = (item: typeof sellerResources[number], index: number, featured = false) => (
+    <article key={item.file} className={`meeting-deliverable ${featured ? 're-featured' : ''}`}>
+      <div className="meeting-deliverable__top">
+        <span className="meeting-deliverable__number">{String(index + 1).padStart(2, '0')}</span>
+        <span className="meeting-deliverable__phase">{item.phase}</span>
+      </div>
+      <h3>{item.title}</h3>
+      <p>{item.description}</p>
+      <a className="meeting-deliverable__preview" href={inboxAsset(item.file)} target="_blank" rel="noopener noreferrer" aria-label={`View ${item.title} screenshot`}>
+        <img src={inboxAsset(item.file)} alt={item.title} loading="lazy" decoding="async" />
+      </a>
+      <div className="meeting-deliverable__footer" style={{ flexWrap: 'wrap', gap: '8px' }}>
+        <span>{item.tool}</span>
+        <a href={inboxAsset(item.file)} target="_blank" rel="noopener noreferrer">View screenshot ↗</a>
+      </div>
+      <a href={item.url} target="_blank" rel="noopener noreferrer" style={{ display: 'block', textAlign: 'center', padding: '10px 12px', marginTop: '10px', borderRadius: '8px', background: '#F4DCE6', color: '#793B55', fontWeight: 600, fontSize: '13px', textDecoration: 'none' }}>{item.action} ↗</a>
+    </article>
+  )
+  return (
+    <article className="inbox-case executive-case-content re-case">
+      <header className="inbox-case__header">
+        <style>{`.re-case .seller-tracking-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } @media (max-width: 520px) { .re-case .seller-tracking-grid { grid-template-columns: minmax(0, 1fr) !important; } }`}</style>
+        <span className="inbox-case__eyebrow">03 / Cold Calling & Seller Qualification</span>
+        <h2>From seller conversations to <em>structured acquisition opportunities.</em></h2>
+        <p>A practical demonstration of call preparation, seller qualification, follow-up coordination and acquisition reporting using eight practice records.</p>
+      </header>
+      <div className="meeting-project re-project">
+        <div className="meeting-project__intro">
+          <span className="meeting-project__label">THE DELIVERABLES</span>
+          <h3>A complete seller qualification and call tracking system.</h3>
+          <p>Horizon Property Investments · Houston, Texas · Portfolio Demonstration</p>
+          <div className="re-metrics">
+            {[['Practice Call Records', '8'], ['Practice Contact Rate', '87.5%'], ['Practice Callbacks', '3'], ['Practice Appointments', '1']].map(([label, value]) => (
+              <div key={label}><span>{label}</span><strong>{value}</strong></div>
+            ))}
+          </div>
+        </div>
+        <div className="meeting-deliverables re-deliverables">{card(sellerResources[0], 0, true)}</div>
+        <section style={{ marginTop: '24px' }}>
+          <h3 style={{ marginBottom: '12px' }}>Call Preparation & Qualification</h3>
+          <div className="meeting-deliverables re-deliverables">{sellerResources.slice(1, 4).map((item, i) => card(item, i + 1))}</div>
+          <p style={{ fontSize: '12px', marginTop: '10px' }}>Questionnaire preview: please do not submit responses to the original practice form.</p>
+        </section>
+        <section style={{ marginTop: '24px' }}>
+          <h3 style={{ marginBottom: '12px' }}>Acquisition Tracking System</h3>
+          <div className="meeting-deliverables re-deliverables seller-tracking-grid">{sellerResources.slice(4).map((item, i) => card(item, i + 4))}</div>
+        </section>
+      </div>
+      <div className="inbox-case__details">
+        <section><h3>The challenge</h3><p>Seller conversations require consistent qualification, accurate documentation and clear follow-up actions.</p></section>
+        <section><h3>My approach</h3><p>Created a call script, objection handling playbook and branching Google Form, then connected responses to automated spreadsheet trackers and a reporting dashboard.</p></section>
+        <section className="inbox-case__result"><h3>The result</h3><p>Eight practice records demonstrate three scheduled callbacks, one appointment, one preliminarily qualified lead and one do-not-contact request. No actual seller calls or appointments were made.</p></section>
+      </div>
+      <footer className="inbox-case__footer">
+        <span className="re-tools" style={{ flexWrap: 'wrap' }}>
+          <span>Tools:</span>
+          {[['Google Docs', '#4285F4'], ['Google Forms', '#7248B9'], ['Google Sheets', '#188038']].map(([name, color]) => (
+            <span key={name} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color, fontWeight: 600 }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill={color} d="M4 2h11l5 5v15H4z"/><path fill="#ffffff" opacity=".45" d="M15 2v5h5z"/><path fill="none" stroke="#fff" strokeWidth="1.2" d={name === 'Google Sheets' ? 'M7 10h10v8H7zM7 14h10M12 10v8' : 'M7 11h10M7 14h10M7 17h7'}/></svg>
+              {name}
+            </span>
+          ))}
+        </span>
+        <span>03 / Cold Calling & Seller Qualification</span>
+      </footer>
+    </article>
+  )
+}
+
 export function RealEstatePanel() {
   const [activeCase, setActiveCase] = useState(0)
   return (
@@ -1294,7 +1377,7 @@ export function RealEstatePanel() {
       </div>
 
       <nav className="executive-case-tabs" aria-label="Real estate projects">
-        {['Lead Generation & Property Research', 'CRM & Pipeline Management'].map((title, index) => (
+        {['Lead Generation & Property Research', 'CRM & Pipeline Management', 'Cold Calling & Seller Qualification'].map((title, index) => (
           <button key={title} type="button" className={`executive-case-tab ${activeCase === index ? 'is-active' : ''}`} aria-pressed={activeCase === index} onClick={() => setActiveCase(index)}>
             <span className="executive-case-tab__number">{String(index + 1).padStart(2, '0')}</span>
             <span>{title}</span>
@@ -1303,7 +1386,7 @@ export function RealEstatePanel() {
       </nav>
 
       <div className="inbox-gallery" key={activeCase}>
-        {activeCase === 1 ? <CRMCase /> : (
+        {activeCase === 2 ? <SellerQualificationCase /> : activeCase === 1 ? <CRMCase /> : (
         <article className="inbox-case executive-case-content re-case">
           <header className="inbox-case__header">
             <span className="inbox-case__eyebrow">
