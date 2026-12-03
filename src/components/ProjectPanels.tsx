@@ -1431,6 +1431,81 @@ function AppointmentCase() {
   )
 }
 
+const transactionResources = [
+  { title: 'Transaction Coordination Dashboard', phase: 'REPORT', files: ['transaction-coordination-dashboard.png'], tool: 'Google Sheets', url: 'https://docs.google.com/spreadsheets/d/1W724FuSnzkVtq4Cd-2tkYS_M77rY_iekyjJN4sG0Tdo/edit?usp=sharing', action: 'Explore dashboard', description: 'Monitor transaction performance, upcoming closings, task completion and overdue requirements.' },
+  { title: 'Real Estate Transaction Tracker', phase: 'TRACK', files: ['transaction-tracker.png'], tool: 'Google Sheets', url: 'https://docs.google.com/spreadsheets/d/1W724FuSnzkVtq4Cd-2tkYS_M77rY_iekyjJN4sG0Tdo/edit?gid=1921889566#gid=1921889566', action: 'Open transaction tracker', description: 'Manage property records, purchase prices, contract dates, transaction stages and closing deadlines.' },
+  { title: 'Contract-to-Closing Checklist', phase: 'MONITOR', files: ['contract-to-closing-checklist.png'], tool: 'Google Sheets', url: 'https://docs.google.com/spreadsheets/d/1W724FuSnzkVtq4Cd-2tkYS_M77rY_iekyjJN4sG0Tdo/edit?gid=1803896075#gid=1803896075', action: 'Open closing checklist', description: 'Track milestone requirements, assigned responsibilities, priorities and overdue tasks.' },
+  { title: 'Contract-to-Closing Operational Checklist', phase: 'STANDARDIZE', files: ['contract-to-closing-document.png', 'closing-post-closing-document.png'], tool: 'Google Docs', url: 'https://docs.google.com/document/d/1VvSLoN1Ydko1-hXFCAIC9nXMLT05h1Iy/edit?usp=sharing&ouid=118308618685058758490&rtpof=true&sd=true', action: 'Read full document', description: 'A two-page operational checklist covering transaction requirements, closing preparation, post-closing documentation and escalation.' },
+]
+
+function TransactionCase() {
+  return (
+    <article className="inbox-case executive-case-content re-case transaction-case">
+      <style>{`
+        .re-case.transaction-case .transaction-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) !important; grid-auto-rows:1fr; align-items:stretch; gap:16px; }
+        .transaction-case .transaction-grid > .meeting-deliverable { display:flex; flex-direction:column; min-width:0; height:100%; box-sizing:border-box; grid-column:auto !important; }
+        .transaction-case .transaction-grid h3 { min-height:2.7em; }
+        .transaction-case .transaction-grid article > p { flex:1; }
+        .transaction-case .transaction-previews { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin-top:12px; }
+        .transaction-case .transaction-previews.is-double { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        .transaction-case .transaction-shot { min-width:0; display:flex; flex-direction:column; gap:6px; text-decoration:none; color:inherit; }
+        .transaction-case .transaction-shot-frame { height:210px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:rgba(216,167,189,.10); border-radius:8px; border:1px solid rgba(216,167,189,.25); }
+        .transaction-case .transaction-shot-frame img { display:block; width:100%; height:100%; object-fit:contain; transition:transform .25s ease; }
+        .transaction-case .transaction-shot:hover img { transform:scale(1.025); }
+        .transaction-case .transaction-shot-label { font-size:11px; text-align:center; min-height:3em; line-height:1.4; }
+        .transaction-case .transaction-resource { display:block; text-align:center; padding:10px 12px; margin-top:10px; border-radius:8px; background:#F4DCE6; color:#793B55; font-weight:600; font-size:13px; text-decoration:none; transition:background .2s ease; }
+        .transaction-case .transaction-resource:hover { background:#EBCAD8; }
+        .transaction-case a:focus-visible { outline:2px solid #BF315E; outline-offset:3px; }
+        @media(max-width:520px) { .re-case.transaction-case .transaction-grid { grid-template-columns:minmax(0,1fr) !important; grid-auto-rows:auto; } .transaction-case .transaction-grid h3 { min-height:0; } }
+        @media(prefers-reduced-motion:reduce) { .transaction-case .transaction-shot-frame img,.transaction-case .transaction-resource { transition:none; } .transaction-case .transaction-shot:hover img { transform:none; } }
+      `}</style>
+      <header className="inbox-case__header">
+        <span className="inbox-case__eyebrow">05 / Transaction Coordination</span>
+        <h2>From signed contracts to <em>organized closings.</em></h2>
+        <p>A centralized transaction coordination system designed to monitor acquisition milestones, manage deadlines, track documentation and support a smooth contract-to-closing process.</p>
+      </header>
+      <div className="meeting-project re-project">
+        <div className="meeting-project__intro">
+          <span className="meeting-project__label">THE DELIVERABLES</span>
+          <h3>A complete contract-to-closing management system.</h3>
+          <p>Horizon Property Investments · Houston, Texas · Portfolio Demonstration</p>
+          <div className="re-metrics">
+            {[['Practice Transactions','5'],['Active Purchase Value','$560K'],['Checklist Tasks','20'],['Task Completion','52.6%']].map(([label,value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
+          </div>
+        </div>
+        <div className="meeting-deliverables re-deliverables transaction-grid">
+          {transactionResources.map((item,index) => (
+            <article className="meeting-deliverable" key={item.title}>
+              <div className="meeting-deliverable__top"><span className="meeting-deliverable__number">{String(index+1).padStart(2,'0')}</span><span className="meeting-deliverable__phase">{item.phase}</span></div>
+              <h3>{item.title}</h3><p>{item.description}</p>
+              <div className={`transaction-previews ${item.files.length === 2 ? 'is-double' : ''}`}>
+                {item.files.map((file,page) => (
+                  <a key={file} className="transaction-shot" href={inboxAsset(file)} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.title}${item.files.length === 2 ? ` page ${page+1}` : ' screenshot'} full size`}>
+                    <span className="transaction-shot-frame"><img src={inboxAsset(file)} alt={item.files.length === 2 ? ['Contract-to-Closing','Closing & Post-Closing'][page] : item.title} loading="lazy" decoding="async" /></span>
+                    <span className="transaction-shot-label">{item.files.length === 2 ? <>{['Contract-to-Closing','Closing & Post-Closing'][page]}<br/>View page {page+1} ↗</> : 'View screenshot ↗'}</span>
+                  </a>
+                ))}
+              </div>
+              <div className="meeting-deliverable__footer"><span>{item.tool}</span></div>
+              <a className="transaction-resource" href={item.url} target="_blank" rel="noopener noreferrer">{item.action} ↗</a>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div className="inbox-case__details">
+        <section><h3>The challenge</h3><p>Managing multiple transactions, deadlines and documentation requirements.</p></section>
+        <section><h3>My approach</h3><p>Centralized transaction records, milestone tracking, reporting and standardized operational procedures.</p></section>
+        <section className="inbox-case__result"><h3>The result</h3><p>Five practice transactions and 20 checklist tasks organized into one coordinated system. No actual transactions were executed.</p></section>
+      </div>
+      <footer className="inbox-case__footer">
+        <span className="re-tools" style={{flexWrap:'wrap'}}><span>Tools:</span>
+          {[['Google Sheets','#188038'],['Google Docs','#4285F4']].map(([name,color]) => <span key={name} style={{display:'inline-flex',alignItems:'center',gap:'4px',color,fontWeight:600}}><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill={color} d="M4 2h11l5 5v15H4z"/><path fill="#fff" opacity=".45" d="M15 2v5h5z"/><path fill="none" stroke="#fff" strokeWidth="1.2" d={name==='Google Sheets'?'M7 10h10v8H7zM7 14h10M12 10v8':'M7 11h10M7 14h10M7 17h7'}/></svg>{name}</span>)}
+        </span><span>05 / Transaction Coordination</span>
+      </footer>
+    </article>
+  )
+}
+
 export function RealEstatePanel() {
   const [activeCase, setActiveCase] = useState(0)
   return (
@@ -1454,7 +1529,7 @@ export function RealEstatePanel() {
       </div>
 
       <nav className="executive-case-tabs" aria-label="Real estate projects">
-        {['Lead Generation & Property Research', 'CRM & Pipeline Management', 'Cold Calling & Seller Qualification', 'Appointment Setting & Acquisitions Handoff'].map((title, index) => (
+        {['Lead Generation & Property Research', 'CRM & Pipeline Management', 'Cold Calling & Seller Qualification', 'Appointment Setting & Acquisitions Handoff', 'Transaction Coordination'].map((title, index) => (
           <button key={title} type="button" className={`executive-case-tab ${activeCase === index ? 'is-active' : ''}`} aria-pressed={activeCase === index} onClick={() => setActiveCase(index)}>
             <span className="executive-case-tab__number">{String(index + 1).padStart(2, '0')}</span>
             <span>{title}</span>
@@ -1463,7 +1538,7 @@ export function RealEstatePanel() {
       </nav>
 
       <div className="inbox-gallery" key={activeCase}>
-        {activeCase === 3 ? <AppointmentCase /> : activeCase === 2 ? <SellerQualificationCase /> : activeCase === 1 ? <CRMCase /> : (
+        {activeCase === 4 ? <TransactionCase /> : activeCase === 3 ? <AppointmentCase /> : activeCase === 2 ? <SellerQualificationCase /> : activeCase === 1 ? <CRMCase /> : (
         <article className="inbox-case executive-case-content re-case">
           <header className="inbox-case__header">
             <span className="inbox-case__eyebrow">
