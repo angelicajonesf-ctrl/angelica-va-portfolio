@@ -1766,3 +1766,32 @@
   flex-shrink: 0 !important;
   margin: 0 !important;
 }
+/* ========================================
+   REAL ESTATE — SINGLE ROW CASE STUDY TABS
+======================================== */
+
+.inbox-window .executive-case-tabs:has(
+  .executive-case-tab:nth-child(5)
+) {
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.inbox-window .executive-case-tabs:has(
+  .executive-case-tab:nth-child(5)
+) .executive-case-tab {
+  flex: 1 0 auto !important;
+  padding: 12px 14px !important;
+  font-size: 12px !important;
+  white-space: nowrap !important;
+  min-width: 0 !important;
+  gap: 7px !important;
+}
+
+.inbox-window .executive-case-tabs:has(
+  .executive-case-tab:nth-child(5)
+) .executive-case-tab__number {
+  font-size: 11px !important;
+}
