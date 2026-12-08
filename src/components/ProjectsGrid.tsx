@@ -195,17 +195,17 @@ const SOCIAL_ASSETS = [
   {
     title: 'Poremizing Line carousel',
     type: '7-SLIDE CAROUSEL',
-    image: 'SKIN1004 Poremizing Collection – Instagram Carousel.png',
+    image: 'SKIN1004  Poremizing Collection – Instagram Carousel.png',
+  },
+  {
+        title: 'Deep cleansing foam',
+    type: 'PRODUCT VISUAL',
+    image: 'poremizing-deep-cleansing-foam.png',
   },
   {
     title: 'Quick clay stick mask',
     type: 'PRODUCT VISUAL',
     image: 'poremizing-quick-clay-stick-mask.png',
-  },
-  {
-    title: 'Deep cleansing foam',
-    type: 'PRODUCT VISUAL',
-    image: 'poremizing-deep-cleansing-foam.png',
   },
   {
     title: 'Clear toner',
