@@ -180,7 +180,96 @@ function PlannedPanel({title, items}: {title:string; items:string[]}) {
 function Reel({items, web=false}:{items:string[];web?:boolean}) {
  return <div className="bento__media pg-reel" aria-hidden="true"><div className="pg-track">{[0,1].map(copy=><div className="pg-group" key={copy}>{items.map((item,i)=><div className="pg-mini" key={item}><small>{web?'● ● ●':['RESEARCH','QUALIFY','TRACK','SCHEDULE'][i%4]}</small><strong>{item}</strong><i/><i/><i/></div>)}</div>)}</div></div>
 }
-function SocialPreview(){return <div className="bento__media pg-fan" aria-hidden="true">{['Everyday rituals','Less is more','Glow naturally'].map((t,i)=><div key={t} className={'pg-post pg-post-'+i}><strong>{t}</strong><small>CONTENT CONCEPT</small></div>)}</div>}
+
+const SOCIAL_ASSETS = [
+  {
+    title: 'Romanticize your skincare ritual',
+    type: 'CAMPAIGN POST',
+    image: 'Romanticize Your Skincare Ritual.png',
+  },
+  {
+    title: "What's in my cart?",
+    type: 'CAMPAIGN POST',
+    image: 'skin1004-pink-cart.png',
+  },
+  {
+    title: 'Poremizing Line carousel',
+    type: '7-SLIDE CAROUSEL',
+    image: 'SKIN1004 Poremizing Collection – Instagram Carousel.png',
+  },
+  {
+    title: 'Quick clay stick mask',
+    type: 'PRODUCT VISUAL',
+    image: 'poremizing-quick-clay-stick-mask.png',
+  },
+  {
+    title: 'Deep cleansing foam',
+    type: 'PRODUCT VISUAL',
+    image: 'poremizing-deep-cleansing-foam.png',
+  },
+  {
+    title: 'Clear toner',
+    type: 'PRODUCT VISUAL',
+    image: 'poremizing-clear-toner.png',
+  },
+  {
+    title: 'Fresh ampoule',
+    type: 'PRODUCT VISUAL',
+    image: 'poremizing-fresh-ampoule.png',
+  },
+  {
+    title: 'Light gel cream',
+    type: 'PRODUCT VISUAL',
+    image: 'poremizing-light-gel-cream.png',
+  },
+  {
+    title: 'Skincare routine',
+    type: 'ROUTINE VISUAL',
+    image: 'poremizing-skincare-routine.png',
+  },
+]
+
+function SocialPreview() {
+  return (
+    <div className="bento__media social-marquee" aria-hidden="true">
+      <div className="social-marquee__track">
+        {[0, 1].map((copy) => (
+          <div className="social-marquee__group" key={copy}>
+            {SOCIAL_ASSETS.map((asset) => (
+              <div
+                className="social-marquee__card"
+                key={`${copy}-${asset.image}`}
+              >
+                <div className="social-marquee__top">
+                  <span className="social-marquee__dots">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span>{asset.type}</span>
+                </div>
+
+                <div className="social-marquee__image">
+                  <img
+                    src={`${import.meta.env.BASE_URL}projects/${encodeURIComponent(asset.image)}`}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+
+                <div className="social-marquee__caption">
+                  {asset.title}
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function ReportingPreview(){return <div className="bento__media pg-dash" aria-hidden="true"><div className="pg-stats"><span>Collections<b>Sample KPI</b></span><span>Payments<b>Sample KPI</b></span></div><div className="pg-bars">{[35,60,48,82,95].map((h,i)=><i key={i} style={{height:`${h}%`,animationDelay:`${i*.2}s`}}/>)}</div></div>}
 function SOPPreview(){return <div className="bento__media pg-flow" aria-hidden="true">{['Receive request','Process','Review','Complete'].map((t,i)=><span key={t} style={{animationDelay:`${i*1.5}s`}}>0{i+1} · {t}</span>)}</div>}
 const PROJECTS: Project[] = [
