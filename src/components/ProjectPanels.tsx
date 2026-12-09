@@ -1889,202 +1889,700 @@ const skincareProducts = [
 ]
 
 export function SkincarePanel() {
+  useEffect(() => {
+    const elements = document.querySelectorAll(
+      '.skincare-campaign .sk-reveal'
+    )
+
+    if (
+      window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches
+    ) {
+      elements.forEach((el) =>
+        el.classList.add('is-visible')
+      )
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.12 }
+    )
+
+    elements.forEach((el) => observer.observe(el))
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <div className="ppanel ppanel--window inbox-window">
+    <div className="ppanel ppanel--window inbox-window skincare-window">
+      <style>{`
+        .skincare-window .ppanel__scroll {
+          background: #fff8fb;
+        }
+
+        .skincare-campaign {
+          --sk-pink: #e9b7ca;
+          --sk-deep: #743e55;
+          --sk-ink: #392a32;
+          --sk-soft: #f8e8ef;
+          color: var(--sk-ink);
+          overflow: hidden;
+          background: #fff8fb;
+          font-family: inherit;
+        }
+
+        .skincare-campaign * {
+          box-sizing: border-box;
+        }
+
+        .sk-reveal {
+          opacity: 0;
+          transform: translateY(32px);
+          transition:
+            opacity .75s ease,
+            transform .75s cubic-bezier(.2,.7,.2,1);
+        }
+
+        .sk-reveal.is-visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        .sk-hero {
+          min-height: 490px;
+          padding: clamp(28px, 6vw, 76px);
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          align-items: center;
+          gap: 28px;
+          position: relative;
+          isolation: isolate;
+          background:
+            radial-gradient(
+              circle at 80% 20%,
+              #f4d9e5 0,
+              transparent 38%
+            ),
+            #fff8fb;
+        }
+
+        .sk-hero::before {
+          content: '';
+          position: absolute;
+          width: 300px;
+          height: 300px;
+          border: 1px solid #e9c4d3;
+          border-radius: 50%;
+          right: 5%;
+          top: 12%;
+          z-index: -1;
+          animation: sk-orbit 18s linear infinite;
+        }
+
+        .sk-hero__copy {
+          position: relative;
+          z-index: 2;
+        }
+
+        .sk-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          font-size: 10px;
+          letter-spacing: .2em;
+          text-transform: uppercase;
+          color: #9a637b;
+          font-weight: 600;
+        }
+
+        .sk-eyebrow::before {
+          content: '';
+          width: 22px;
+          height: 1px;
+          background: currentColor;
+        }
+
+        .sk-hero h2 {
+          margin: 22px 0 18px;
+          font-size: clamp(38px, 6vw, 76px);
+          line-height: .98;
+          letter-spacing: -.065em;
+          font-weight: 500;
+          max-width: 520px;
+        }
+
+        .sk-hero h2 em {
+          color: #b66d8b;
+          font-family: Georgia, serif;
+          font-weight: 400;
+        }
+
+        .sk-hero p {
+          max-width: 340px;
+          font-size: 13px;
+          line-height: 1.8;
+          color: #806b76;
+        }
+
+        .sk-hero__note {
+          margin-top: 30px;
+          font-size: 10px;
+          letter-spacing: .14em;
+          color: #a17b8c;
+          text-transform: uppercase;
+        }
+
+        .sk-hero__visual {
+          position: relative;
+          min-width: 0;
+          display: grid;
+          place-items: center;
+        }
+
+        .sk-hero__visual img {
+          display: block;
+          width: 100%;
+          max-width: 440px;
+          max-height: 460px;
+          object-fit: contain;
+          filter: drop-shadow(0 22px 30px #c995ad35);
+          animation: sk-float 5s ease-in-out infinite;
+        }
+
+        .sk-hero__stamp {
+          position: absolute;
+          right: 0;
+          bottom: 12%;
+          width: 84px;
+          height: 84px;
+          border-radius: 50%;
+          display: grid;
+          place-items: center;
+          text-align: center;
+          background: #e8bfd0;
+          color: #79465c;
+          font-size: 9px;
+          line-height: 1.5;
+          letter-spacing: .1em;
+          text-transform: uppercase;
+          transform: rotate(10deg);
+        }
+
+        .sk-marquee {
+          overflow: hidden;
+          white-space: nowrap;
+          background: #e8bfd0;
+          color: #75455b;
+          padding: 17px 0;
+        }
+
+        .sk-marquee--dark {
+          background: #75455b;
+          color: #fff2f7;
+        }
+
+        .sk-marquee__track {
+          display: flex;
+          width: max-content;
+          animation: sk-marquee 28s linear infinite;
+        }
+
+        .sk-marquee--reverse .sk-marquee__track {
+          animation-direction: reverse;
+          animation-duration: 34s;
+        }
+
+        .sk-marquee__content {
+          display: flex;
+          align-items: center;
+          gap: 24px;
+          padding-right: 24px;
+          font-family: Georgia, serif;
+          font-size: clamp(20px, 3vw, 34px);
+          font-style: italic;
+          letter-spacing: -.02em;
+        }
+
+        .sk-marquee__content span {
+          font-family: sans-serif;
+          font-size: 12px;
+          font-style: normal;
+        }
+
+        .sk-story {
+          padding: clamp(38px, 7vw, 84px);
+          display: grid;
+          grid-template-columns: 1.1fr .9fr;
+          align-items: center;
+          gap: clamp(24px, 5vw, 64px);
+        }
+
+        .sk-story__image {
+          position: relative;
+          min-width: 0;
+          background: #f5e1e9;
+          padding: 22px;
+          overflow: hidden;
+        }
+
+        .sk-story__image::after {
+          content: '';
+          position: absolute;
+          inset: 12px;
+          border: 1px solid #ffffffa8;
+          pointer-events: none;
+        }
+
+        .sk-story__image img {
+          display: block;
+          width: 100%;
+          height: auto;
+          transition: transform .8s cubic-bezier(.2,.7,.2,1);
+        }
+
+        .sk-story__image:hover img {
+          transform: scale(1.035);
+        }
+
+        .sk-story__copy h3 {
+          margin: 16px 0;
+          font-size: clamp(28px, 4vw, 48px);
+          line-height: 1.05;
+          letter-spacing: -.05em;
+          font-weight: 500;
+        }
+
+        .sk-story__copy p {
+          font-size: 13px;
+          line-height: 1.9;
+          color: #806b76;
+        }
+
+        .sk-story__number {
+          display: block;
+          margin-top: 28px;
+          font-family: Georgia, serif;
+          font-size: 42px;
+          font-style: italic;
+          color: #d5a2b8;
+        }
+
+        .sk-products {
+          padding: 58px 0 64px;
+          background: #f9edf2;
+        }
+
+        .sk-products__heading {
+          padding: 0 clamp(24px, 6vw, 72px);
+          display: flex;
+          align-items: end;
+          justify-content: space-between;
+          gap: 20px;
+          margin-bottom: 30px;
+        }
+
+        .sk-products__heading h3 {
+          margin: 12px 0 0;
+          font-size: clamp(28px, 4vw, 46px);
+          letter-spacing: -.05em;
+          font-weight: 500;
+        }
+
+        .sk-products__heading p {
+          max-width: 220px;
+          font-size: 11px;
+          line-height: 1.7;
+          color: #977887;
+        }
+
+        .sk-product-track {
+          display: flex;
+          gap: 18px;
+          overflow-x: auto;
+          padding: 0 clamp(24px, 6vw, 72px) 22px;
+          scroll-snap-type: x mandatory;
+          scrollbar-color: #d6a5ba transparent;
+          scrollbar-width: thin;
+        }
+
+        .sk-product {
+          flex: 0 0 clamp(190px, 28%, 270px);
+          scroll-snap-align: start;
+          min-width: 0;
+        }
+
+        .sk-product__image {
+          aspect-ratio: 4 / 5;
+          background: #fff9fc;
+          display: grid;
+          place-items: center;
+          overflow: hidden;
+          position: relative;
+        }
+
+        .sk-product__image img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          padding: 18px;
+          transition:
+            transform .65s cubic-bezier(.2,.7,.2,1);
+        }
+
+        .sk-product:hover .sk-product__image img {
+          transform: scale(1.07) rotate(-2deg);
+        }
+
+        .sk-product__index {
+          position: absolute;
+          left: 14px;
+          top: 14px;
+          font-size: 10px;
+          color: #b58b9e;
+          letter-spacing: .1em;
+        }
+
+        .sk-product h4 {
+          margin: 14px 0 5px;
+          font-size: 14px;
+          font-weight: 500;
+        }
+
+        .sk-product span {
+          font-size: 10px;
+          color: #a17b8c;
+          letter-spacing: .1em;
+          text-transform: uppercase;
+        }
+
+        .sk-end {
+          padding: 64px 24px;
+          text-align: center;
+          background: #fff8fb;
+        }
+
+        .sk-end h3 {
+          margin: 18px auto;
+          max-width: 600px;
+          font-family: Georgia, serif;
+          font-size: clamp(32px, 5vw, 60px);
+          font-weight: 400;
+          font-style: italic;
+          line-height: 1.1;
+          color: #86536b;
+        }
+
+        .sk-end p {
+          font-size: 11px;
+          letter-spacing: .14em;
+          color: #a17b8c;
+          text-transform: uppercase;
+        }
+
+        @keyframes sk-marquee {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+
+        @keyframes sk-float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-12px); }
+        }
+
+        @keyframes sk-orbit {
+          to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 640px) {
+          .sk-hero {
+            grid-template-columns: 1fr;
+            min-height: auto;
+            padding: 38px 26px;
+          }
+
+          .sk-hero__visual img {
+            max-height: 320px;
+          }
+
+          .sk-hero::before {
+            width: 220px;
+            height: 220px;
+            top: auto;
+            bottom: 6%;
+          }
+
+          .sk-story {
+            grid-template-columns: 1fr;
+            padding: 36px 26px;
+          }
+
+          .sk-products__heading {
+            align-items: start;
+            flex-direction: column;
+          }
+
+          .sk-product {
+            flex-basis: 72%;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .sk-marquee__track,
+          .sk-hero__visual img,
+          .sk-hero::before {
+            animation: none !important;
+          }
+
+          .sk-reveal {
+            opacity: 1;
+            transform: none;
+            transition: none;
+          }
+
+          .sk-product__image img,
+          .sk-story__image img {
+            transition: none;
+          }
+        }
+      `}</style>
+
       <div className="ppanel__bar">
         <span className="ppanel__dots" aria-hidden="true">
           <i />
           <i />
           <i />
         </span>
-
         <span className="ppanel__url">
           <span className="ppanel__url-host">
-            Skincare Campaign
+            SKINCARE CAMPAIGN
           </span>
-          {' / content showcase'}
+          {' / poremizing collection'}
         </span>
       </div>
 
-      <div className="ppanel__scroll">
-        <div className="meeting-project">
-          <div className="meeting-project__intro">
-            <span className="meeting-project__label">
-              SOCIAL MEDIA CAMPAIGN
+      <div className="skincare-campaign">
+        <section className="sk-hero">
+          <div className="sk-hero__copy sk-reveal">
+            <span className="sk-eyebrow">
+              SKIN1004 · POREMIZING
+            </span>
+
+            <h2>
+              Romanticize
+              <br />
+              your <em>skincare</em>
+              <br />
+              ritual.
+            </h2>
+
+            <p>
+              A little moment for yourself.
+              A gentle reset for your skin.
+              Make every step feel like a ritual.
+            </p>
+
+            <div className="sk-hero__note">
+              Your daily dose of self-care — 01
+            </div>
+          </div>
+
+          <div className="sk-hero__visual sk-reveal">
+            <img
+              src={inboxAsset(
+                'Romanticize Your Skincare Ritual.png'
+              )}
+              alt="Romanticize your skincare ritual campaign artwork"
+            />
+
+            <div className="sk-hero__stamp">
+              slow
+              <br />
+              beauty
+              <br />
+              club
+            </div>
+          </div>
+        </section>
+
+        <div className="sk-marquee" aria-label="Glow, reset, ritual">
+          <div className="sk-marquee__track">
+            {[0, 1].map((copy) => (
+              <div
+                className="sk-marquee__content"
+                key={copy}
+                aria-hidden={copy === 1}
+              >
+                <span>✳</span>
+                GLOW
+                <span>✳</span>
+                RESET
+                <span>✳</span>
+                RITUAL
+                <span>✳</span>
+                SLOW DOWN
+                <span>✳</span>
+                GLOW
+                <span>✳</span>
+                RESET
+                <span>✳</span>
+                RITUAL
+                <span>✳</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <section className="sk-story">
+          <div className="sk-story__image sk-reveal">
+            <img
+              src={inboxAsset(
+                'SKIN1004 Poremizing Collection – Instagram Carousel.png'
+              )}
+              alt="SKIN1004 Poremizing collection Instagram carousel artwork"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div className="sk-story__copy sk-reveal">
+            <span className="sk-eyebrow">
+              THE CAMPAIGN STORY
             </span>
 
             <h3>
-              Romanticize your
+              Your skin.
               <br />
-              skincare ritual.
+              Your pace.
+              <br />
+              Your ritual.
             </h3>
 
             <p>
-              A soft, product-focused skincare campaign
-              featuring the SKIN1004 Poremizing collection.
+              A soft visual direction for the Poremizing
+              collection, built around everyday care,
+              product discovery and a calm, consistent
+              brand mood.
             </p>
-          </div>
 
-          <div className="meeting-deliverables">
-            <article className="meeting-deliverable">
-              <div className="meeting-deliverable__top">
-                <span className="meeting-deliverable__number">
-                  01
-                </span>
-                <span className="meeting-deliverable__phase">
-                  CAMPAIGN HERO
-                </span>
-              </div>
-
-              <h3>Romanticize Your Skincare Ritual</h3>
-
-              <a
-                className="meeting-deliverable__preview"
-                href={inboxAsset('Romanticize Your Skincare Ritual.png')}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src={inboxAsset('Romanticize Your Skincare Ritual.png')}
-                  alt="Skincare campaign hero"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-
-              <div className="meeting-deliverable__footer">
-                <span>Campaign concept</span>
-                <a
-                  href={inboxAsset('Romanticize Your Skincare Ritual.png')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View artwork ↗
-                </a>
-              </div>
-            </article>
-
-            <article className="meeting-deliverable">
-              <div className="meeting-deliverable__top">
-                <span className="meeting-deliverable__number">
-                  02
-                </span>
-                <span className="meeting-deliverable__phase">
-                  CONTENT CREATIVE
-                </span>
-              </div>
-
-              <h3>Poremizing Collection</h3>
-
-              <a
-                className="meeting-deliverable__preview"
-                href={inboxAsset('SKIN1004 Poremizing Collection – Instagram Carousel.png')}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src={inboxAsset('SKIN1004 Poremizing Collection – Instagram Carousel.png')}
-                  alt="SKIN1004 Poremizing Instagram carousel"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-
-              <div className="meeting-deliverable__footer">
-                <span>Instagram carousel</span>
-                <a
-                  href={inboxAsset('SKIN1004 Poremizing Collection – Instagram Carousel.png')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View carousel ↗
-                </a>
-              </div>
-            </article>
-          </div>
-
-          <div className="meeting-project__intro">
-            <span className="meeting-project__label">
-              THE PRODUCT LINEUP
+            <span className="sk-story__number">
+              01 — 02
             </span>
+          </div>
+        </section>
 
-            <h3>A closer look at the routine.</h3>
+        <div className="sk-marquee sk-marquee--dark sk-marquee--reverse">
+          <div className="sk-marquee__track">
+            {[0, 1].map((copy) => (
+              <div
+                className="sk-marquee__content"
+                key={copy}
+                aria-hidden={copy === 1}
+              >
+                <span>✦</span>
+                THE POREMIZING COLLECTION
+                <span>✦</span>
+                YOUR ROUTINE, REIMAGINED
+                <span>✦</span>
+                THE POREMIZING COLLECTION
+                <span>✦</span>
+                YOUR ROUTINE, REIMAGINED
+                <span>✦</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <section className="sk-products">
+          <div className="sk-products__heading sk-reveal">
+            <div>
+              <span className="sk-eyebrow">
+                THE PRODUCT LINEUP
+              </span>
+              <h3>
+                Meet your ritual.
+              </h3>
+            </div>
 
             <p>
-              Product-focused creatives highlighting each
-              step of the Poremizing skincare routine.
+              Five steps. A moment to slow down.
+              Swipe to explore the collection.
             </p>
           </div>
 
-          <div className="meeting-deliverables">
+          <div className="sk-product-track">
             {skincareProducts.map((item, index) => (
               <article
-                className="meeting-deliverable"
+                className="sk-product sk-reveal"
                 key={item.file}
               >
-                <div className="meeting-deliverable__top">
-                  <span className="meeting-deliverable__number">
-                    {String(index + 3).padStart(2, '0')}
+                <div className="sk-product__image">
+                  <span className="sk-product__index">
+                    0{index + 1}
                   </span>
-                  <span className="meeting-deliverable__phase">
-                    PRODUCT CREATIVE
-                  </span>
-                </div>
 
-                <h3>{item.title}</h3>
-
-                <a
-                  className="meeting-deliverable__preview"
-                  href={inboxAsset(item.file)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
                   <img
                     src={inboxAsset(item.file)}
                     alt={item.title}
                     loading="lazy"
                     decoding="async"
                   />
-                </a>
-
-                <div className="meeting-deliverable__footer">
-                  <span>SKIN1004 Poremizing</span>
-                  <a
-                    href={inboxAsset(item.file)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View creative ↗
-                  </a>
                 </div>
+
+                <h4>{item.title}</h4>
+                <span>Step 0{index + 1} · Poremizing</span>
               </article>
             ))}
           </div>
+        </section>
 
-          <div className="meeting-workflow">
-            <span className="meeting-project__label">
-              CONTENT FLOW
-            </span>
-
-            <div className="meeting-workflow__steps">
-              {[
-                'Introduce',
-                'Educate',
-                'Showcase',
-                'Engage',
-              ].map((step, index) => (
-                <div
-                  className="meeting-workflow__step"
-                  key={step}
-                >
-                  <span>{`0${index + 1}`}</span>
-                  <strong>{step}</strong>
-                </div>
-              ))}
-            </div>
+        <div className="sk-marquee">
+          <div className="sk-marquee__track">
+            {[0, 1].map((copy) => (
+              <div
+                className="sk-marquee__content"
+                key={copy}
+                aria-hidden={copy === 1}
+              >
+                <span>♡</span>
+                A MOMENT FOR YOU
+                <span>♡</span>
+                ROMANTICIZE YOUR ROUTINE
+                <span>♡</span>
+                A MOMENT FOR YOU
+                <span>♡</span>
+                ROMANTICIZE YOUR ROUTINE
+                <span>♡</span>
+              </div>
+            ))}
           </div>
         </div>
+
+        <section className="sk-end sk-reveal">
+          <span className="sk-eyebrow">
+            END OF THE RITUAL
+          </span>
+
+          <h3>
+            Take your time.
+            <br />
+            Your glow will follow.
+          </h3>
+
+          <p>
+            SKIN1004 · POREMIZING COLLECTION
+          </p>
+        </section>
       </div>
     </div>
   )
 }
+
