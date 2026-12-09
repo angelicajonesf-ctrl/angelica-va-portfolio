@@ -3,7 +3,11 @@ import { useCallback, useEffect, useRef, useState, type ComponentType, type Reac
 import { createPortal } from 'react-dom'
 import { ArrowUpRight, X, CursorClick } from '@/components/slab'
 import { FlowIcon, PlanIcon, GlobeIcon, SparkIcon, DeviceIcon } from './ProjectIcons'
-import { AutomationsPanel, RealEstatePanel } from './ProjectPanels'
+import {
+  AutomationsPanel,
+  RealEstatePanel,
+  SkincarePanel,
+} from './ProjectPanels'
 import { useIsPhone } from '@/hooks/useMediaQuery'
 
 type Cat = 'work' | 'real' | 'social' | 'sites'
@@ -285,7 +289,15 @@ const PROJECTS: Project[] = [
   Preview: RealEstatePreview,
   Section: RealEstatePanel,
 },
- {id:'social',cat:'social',title:'Social Media & Content Support',desc:'Creative content and consistent brand presence.',Icon:SparkIcon,Preview:SocialPreview,Section:()=> <PlannedPanel title="Social Media & Content Support" items={collections.social}/>},
+ {
+  id: 'social',
+  cat: 'social',
+  title: 'Social Media & Content Support',
+  desc: 'Creative content and consistent brand presence.',
+  Icon: SparkIcon,
+  Preview: SocialPreview,
+  Section: SkincarePanel,
+},
  {id:'reporting',cat:'work',title:'Business Reporting & Analytics',desc:'Clear insights from everyday business data.',Icon:PlanIcon,Preview:ReportingPreview,Section:()=> <PlannedPanel title="Business Reporting & Analytics" items={collections.reporting}/>},
  {id:'sop',cat:'work',title:'SOPs & Workflow Systems',desc:'Structured processes and repeatable systems.',Icon:FlowIcon,Preview:SOPPreview,Section:()=> <PlannedPanel title="SOPs & Workflow Systems" items={collections.sop}/>},
  {id:'web',cat:'sites',title:'Website & Digital Projects',desc:'Digital experiences and website support.',Icon:DeviceIcon,Preview:()=> <Reel web items={['Portfolio Website','Wix Website','GitHub Pages']}/>,Section:()=> <PlannedPanel title="Website & Digital Projects" items={collections.web}/>},
