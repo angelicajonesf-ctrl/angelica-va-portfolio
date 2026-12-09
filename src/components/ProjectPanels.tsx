@@ -1861,3 +1861,230 @@ function LiveFrame({
     </div>
   )
 }
+/* ========================================
+   SKINCARE CAMPAIGN
+======================================== */
+
+const skincareProducts = [
+  {
+    title: 'Quick Clay Stick Mask',
+    file: 'poremizing-quick-clay-stick-mask.png',
+  },
+  {
+    title: 'Deep Cleansing Foam',
+    file: 'poremizing-deep-cleansing-foam.png',
+  },
+  {
+    title: 'Clear Toner',
+    file: 'poremizing-clear-toner.png',
+  },
+  {
+    title: 'Fresh Ampoule',
+    file: 'poremizing-fresh-ampoule.png',
+  },
+  {
+    title: 'Light Gel Cream',
+    file: 'poremizing-light-gel-cream.png',
+  },
+]
+
+export function SkincarePanel() {
+  return (
+    <div className="ppanel ppanel--window inbox-window">
+      <div className="ppanel__bar">
+        <span className="ppanel__dots" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+
+        <span className="ppanel__url">
+          <span className="ppanel__url-host">
+            Skincare Campaign
+          </span>
+          {' / content showcase'}
+        </span>
+      </div>
+
+      <div className="ppanel__scroll">
+        <div className="meeting-project">
+          <div className="meeting-project__intro">
+            <span className="meeting-project__label">
+              SOCIAL MEDIA CAMPAIGN
+            </span>
+
+            <h3>
+              Romanticize your
+              <br />
+              skincare ritual.
+            </h3>
+
+            <p>
+              A soft, product-focused skincare campaign
+              featuring the SKIN1004 Poremizing collection.
+            </p>
+          </div>
+
+          <div className="meeting-deliverables">
+            <article className="meeting-deliverable">
+              <div className="meeting-deliverable__top">
+                <span className="meeting-deliverable__number">
+                  01
+                </span>
+                <span className="meeting-deliverable__phase">
+                  CAMPAIGN HERO
+                </span>
+              </div>
+
+              <h3>Romanticize Your Skincare Ritual</h3>
+
+              <a
+                className="meeting-deliverable__preview"
+                href={inboxAsset('Romanticize Your Skincare Ritual.png')}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src={inboxAsset('Romanticize Your Skincare Ritual.png')}
+                  alt="Skincare campaign hero"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+
+              <div className="meeting-deliverable__footer">
+                <span>Campaign concept</span>
+                <a
+                  href={inboxAsset('Romanticize Your Skincare Ritual.png')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View artwork ↗
+                </a>
+              </div>
+            </article>
+
+            <article className="meeting-deliverable">
+              <div className="meeting-deliverable__top">
+                <span className="meeting-deliverable__number">
+                  02
+                </span>
+                <span className="meeting-deliverable__phase">
+                  CONTENT CREATIVE
+                </span>
+              </div>
+
+              <h3>Poremizing Collection</h3>
+
+              <a
+                className="meeting-deliverable__preview"
+                href={inboxAsset('SKIN1004 Poremizing Collection – Instagram Carousel.png')}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src={inboxAsset('SKIN1004 Poremizing Collection – Instagram Carousel.png')}
+                  alt="SKIN1004 Poremizing Instagram carousel"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+
+              <div className="meeting-deliverable__footer">
+                <span>Instagram carousel</span>
+                <a
+                  href={inboxAsset('SKIN1004 Poremizing Collection – Instagram Carousel.png')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View carousel ↗
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div className="meeting-project__intro">
+            <span className="meeting-project__label">
+              THE PRODUCT LINEUP
+            </span>
+
+            <h3>A closer look at the routine.</h3>
+
+            <p>
+              Product-focused creatives highlighting each
+              step of the Poremizing skincare routine.
+            </p>
+          </div>
+
+          <div className="meeting-deliverables">
+            {skincareProducts.map((item, index) => (
+              <article
+                className="meeting-deliverable"
+                key={item.file}
+              >
+                <div className="meeting-deliverable__top">
+                  <span className="meeting-deliverable__number">
+                    {String(index + 3).padStart(2, '0')}
+                  </span>
+                  <span className="meeting-deliverable__phase">
+                    PRODUCT CREATIVE
+                  </span>
+                </div>
+
+                <h3>{item.title}</h3>
+
+                <a
+                  className="meeting-deliverable__preview"
+                  href={inboxAsset(item.file)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    src={inboxAsset(item.file)}
+                    alt={item.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+
+                <div className="meeting-deliverable__footer">
+                  <span>SKIN1004 Poremizing</span>
+                  <a
+                    href={inboxAsset(item.file)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View creative ↗
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="meeting-workflow">
+            <span className="meeting-project__label">
+              CONTENT FLOW
+            </span>
+
+            <div className="meeting-workflow__steps">
+              {[
+                'Introduce',
+                'Educate',
+                'Showcase',
+                'Engage',
+              ].map((step, index) => (
+                <div
+                  className="meeting-workflow__step"
+                  key={step}
+                >
+                  <span>{`0${index + 1}`}</span>
+                  <strong>{step}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
