@@ -2054,28 +2054,25 @@ export function SkincarePanel() {
     );
 }
 
+
 .skc-bg__gingham {
   position: absolute;
   inset: 0;
-  opacity: 0.22;
+  opacity: 0.24;
+  background-color: #fff1f5;
   background-image:
     linear-gradient(
       90deg,
-      #e8a9c1 25%,
-      transparent 25%,
-      transparent 75%,
-      #e8a9c1 75%
+      rgba(222, 155, 180, 0.28) 50%,
+      transparent 50%
     ),
     linear-gradient(
-      0deg,
-      #e8a9c1 25%,
-      transparent 25%,
-      transparent 75%,
-      #e8a9c1 75%
+      rgba(222, 155, 180, 0.28) 50%,
+      transparent 50%
     );
-  background-size: 44px 44px;
-  background-position: 0 0, 22px 22px;
+  background-size: 64px 64px;
 }
+
 
 .skc-bg__grain {
   position: absolute;
@@ -2203,119 +2200,125 @@ export function SkincarePanel() {
 
         
 .sk-hero {
-  min-height: 490px;
-  padding: clamp(28px, 6vw, 76px);
+  min-height: 620px;
+  padding: 64px clamp(36px, 6vw, 96px);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  gap: 28px;
+  gap: 36px;
   position: relative;
   isolation: isolate;
   background: transparent;
 }
 
+.sk-hero::before {
+  content: '';
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  border: 1px solid #e9c4d3;
+  border-radius: 50%;
+  right: 5%;
+  top: 12%;
+  z-index: -1;
+  animation: sk-orbit 18s linear infinite;
+}
 
-        .sk-hero::before {
-          content: '';
-          position: absolute;
-          width: 300px;
-          height: 300px;
-          border: 1px solid #e9c4d3;
-          border-radius: 50%;
-          right: 5%;
-          top: 12%;
-          z-index: -1;
-          animation: sk-orbit 18s linear infinite;
-        }
+.sk-hero__copy {
+  position: relative;
+  z-index: 2;
+}
 
-        .sk-hero__copy {
-          position: relative;
-          z-index: 2;
-        }
+.sk-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #9a637b;
+  font-weight: 600;
+}
 
-        .sk-eyebrow {
-          display: inline-flex;
-          align-items: center;
-          gap: 9px;
-          font-size: 10px;
-          letter-spacing: .2em;
-          text-transform: uppercase;
-          color: #9a637b;
-          font-weight: 600;
-        }
+.sk-eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+}
 
-        .sk-eyebrow::before {
-          content: '';
-          width: 22px;
-          height: 1px;
-          background: currentColor;
-        }
+.sk-hero h2 {
+  margin: 26px 0 22px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(58px, 7.5vw, 108px);
+  line-height: .92;
+  letter-spacing: -.075em;
+  font-weight: 700;
+  max-width: 760px;
+  color: #30232a;
+}
 
-        .sk-hero h2 {
-          margin: 22px 0 18px;
-          font-size: clamp(38px, 6vw, 76px);
-          line-height: .98;
-          letter-spacing: -.065em;
-          font-weight: 500;
-          max-width: 520px;
-        }
+.sk-hero h2 em {
+  color: #bd7895;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-style: italic;
+}
 
-        .sk-hero h2 em {
-          color: #b66d8b;
-          font-family: Georgia, serif;
-          font-weight: 400;
-        }
+.sk-hero p {
+  max-width: 370px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #806b76;
+}
 
-        .sk-hero p {
-          max-width: 340px;
-          font-size: 13px;
-          line-height: 1.8;
-          color: #806b76;
-        }
+.sk-hero__note {
+  margin-top: 34px;
+  font-size: 10px;
+  letter-spacing: .14em;
+  color: #a17b8c;
+  text-transform: uppercase;
+}
 
-        .sk-hero__note {
-          margin-top: 30px;
-          font-size: 10px;
-          letter-spacing: .14em;
-          color: #a17b8c;
-          text-transform: uppercase;
-        }
+.sk-hero__visual {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
 
-        .sk-hero__visual {
-          position: relative;
-          min-width: 0;
-          display: grid;
-          place-items: center;
-        }
+.sk-hero__visual img {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  max-height: 500px;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 32px #a66d8335);
+  animation: sk-float 5s ease-in-out infinite;
+}
 
-        .sk-hero__visual img {
-          display: block;
-          width: 100%;
-          max-width: 440px;
-          max-height: 460px;
-          object-fit: contain;
-          filter: drop-shadow(0 22px 30px #c995ad35);
-          animation: sk-float 5s ease-in-out infinite;
-        }
+.sk-hero__stamp {
+  position: absolute;
+  right: 0;
+  bottom: 9%;
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: #edc6d6;
+  color: #79465c;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transform: rotate(10deg);
+  box-shadow: 0 8px 24px #a66d8320;
+}
 
-        .sk-hero__stamp {
-          position: absolute;
-          right: 0;
-          bottom: 12%;
-          width: 84px;
-          height: 84px;
-          border-radius: 50%;
-          display: grid;
-          place-items: center;
-          text-align: center;
-          background: #e8bfd0;
-          color: #79465c;
-          font-size: 9px;
-          line-height: 1.5;
-          letter-spacing: .1em;
-          text-transform: uppercase;
-          transform: rotate(10deg);
-        }
+
 
         .sk-marquee {
           overflow: hidden;
@@ -2642,10 +2645,11 @@ export function SkincarePanel() {
 
         @media (max-width: 640px) {
           .sk-hero {
-            grid-template-columns: 1fr;
-            min-height: auto;
-            padding: 38px 26px;
-          }
+  grid-template-columns: 1fr;
+  min-height: auto;
+  padding: 46px 26px;
+  gap: 20px;
+}
 
           .sk-hero__visual img {
             max-height: 320px;
