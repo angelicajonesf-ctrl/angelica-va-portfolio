@@ -1,5 +1,5 @@
 
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, useRef, type ReactNode } from 'react'
 import { Ticket, Robot, FlowArrow, type Icon } from '@/components/slab'
 import { lazy, Suspense } from 'react'
 import AIStackGrid from './AIStackGrid'
@@ -1888,6 +1888,72 @@ const skincareProducts = [
   },
 ]
 export function SkincarePanel() {
+    const skincareSlides = [
+    {
+      title: 'The Poremizing Collection',
+      image: 'SKIN1004 Poremizing Collection – Instagram Carousel.png',
+    },
+    {
+      title: 'Deep Cleansing Foam',
+      image: 'poremizing-deep-cleansing-foam.png',
+    },
+    {
+      title: 'Quick Clay Stick Mask',
+      image: 'poremizing-quick-clay-stick-mask.png',
+    },
+    {
+      title: 'Clear Toner',
+      image: 'poremizing-clear-toner.png',
+    },
+    {
+      title: 'Fresh Ampoule',
+      image: 'poremizing-fresh-ampoule.png',
+    },
+    {
+      title: 'Light Gel Cream',
+      image: 'poremizing-light-gel-cream.png',
+    },
+    {
+      title: 'Your Skincare Routine',
+      image: 'poremizing-skincare-routine.png',
+    },
+  ]
+
+  const [activeSlide, setActiveSlide] = useState(0)
+  const carouselTrackRef = useRef<HTMLDivElement | null>(null)
+    const goToSlide = (index: number) => {
+    const track = carouselTrackRef.current
+    if (!track) return
+
+    const slide = track.children[index] as HTMLElement
+    if (!slide) return
+
+    const scrollPosition =
+      slide.offsetLeft -
+      (track.clientWidth - slide.clientWidth) / 2
+
+    track.scrollTo({
+      left: scrollPosition,
+      behavior: 'smooth',
+    })
+
+    setActiveSlide(index)
+  }
+
+  const showPreviousSlide = () => {
+    const previousIndex =
+      (activeSlide - 1 + skincareSlides.length) %
+      skincareSlides.length
+
+    goToSlide(previousIndex)
+  }
+
+  const showNextSlide = () => {
+    const nextIndex =
+      (activeSlide + 1) % skincareSlides.length
+
+    goToSlide(nextIndex)
+  }
   useEffect(() => {
     const elements = document.querySelectorAll(
       '.skincare-campaign .sk-reveal'
@@ -2161,6 +2227,104 @@ export function SkincarePanel() {
         .sk-story__image:hover img {
           transform: scale(1.035);
         }
+                .sk-carousel {
+          min-width: 0;
+          position: relative;
+          padding: 12px 0 20px;
+        }
+
+        .sk-carousel__track {
+          display: flex;
+          align-items: center;
+          gap: 18px;
+          overflow-x: auto;
+          padding: 24px 12%;
+          scroll-snap-type: x mandatory;
+          scrollbar-width: none;
+          scroll-behavior: smooth;
+        }
+
+        .sk-carousel__track::-webkit-scrollbar {
+          display: none;
+        }
+
+        .sk-carousel__slide {
+          flex: 0 0 76%;
+          min-width: 0;
+          scroll-snap-align: center;
+          opacity: .55;
+          transform: scale(.88);
+          transition:
+            opacity .45s ease,
+            transform .45s ease;
+        }
+
+        .sk-carousel__slide.is-active {
+          opacity: 1;
+          transform: scale(1);
+        }
+
+        .sk-carousel__image {
+          aspect-ratio: 4 / 5;
+          display: grid;
+          place-items: center;
+          overflow: hidden;
+          background: #f5e1e9;
+          padding: 14px;
+        }
+
+        .sk-carousel__image img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+
+        .sk-carousel__caption {
+          margin-top: 14px;
+          text-align: center;
+          font-size: 12px;
+          color: #75455b;
+          letter-spacing: .04em;
+        }
+
+        .sk-carousel__controls {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 18px;
+          margin-top: 18px;
+        }
+
+        .sk-carousel__button {
+          width: 38px;
+          height: 38px;
+          border: 1px solid #d9b5c5;
+          border-radius: 50%;
+          background: transparent;
+          color: #75455b;
+          font-size: 20px;
+          cursor: pointer;
+          transition: background .2s ease, color .2s ease;
+        }
+
+        .sk-carousel__button:hover {
+          background: #75455b;
+          color: white;
+        }
+
+        .sk-carousel__progress {
+          width: 90px;
+          height: 2px;
+          background: #e5cbd6;
+          overflow: hidden;
+        }
+
+        .sk-carousel__progress span {
+          display: block;
+          height: 100%;
+          background: #75455b;
+          transition: width .3s ease;
+        }
 
         .sk-story__copy h3 {
           margin: 16px 0;
@@ -2339,10 +2503,14 @@ export function SkincarePanel() {
             flex-direction: column;
           }
 
-          .sk-product {
-            flex-basis: 72%;
-          }
-        }
+            .sk-product {
+    flex-basis: 72%;
+  }
+
+  .sk-carousel__slide {
+    flex-basis: 82%;
+  }
+}
 
         @media (prefers-reduced-motion: reduce) {
           .sk-marquee__track,
@@ -2361,6 +2529,11 @@ export function SkincarePanel() {
           .sk-story__image img {
             transition: none;
           }
+          .sk-carousel__slide,
+.sk-carousel__progress span {
+  transition: none;
+}
+}
         }
       `}</style>
 
@@ -2452,16 +2625,72 @@ export function SkincarePanel() {
         </div>
 
         <section className="sk-story">
-          <div className="sk-story__image sk-reveal">
-            <img
-              src={inboxAsset(
-                'SKIN1004 Poremizing Collection – Instagram Carousel.png'
-              )}
-              alt="SKIN1004 Poremizing collection Instagram carousel artwork"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+          
+<div className="sk-carousel sk-reveal">
+  <div
+    className="sk-carousel__track"
+    ref={carouselTrackRef}
+  >
+    {skincareSlides.map((item, index) => (
+      <article
+        className={`sk-carousel__slide ${
+          activeSlide === index ? 'is-active' : ''
+        }`}
+        key={item.image}
+      >
+        <div className="sk-carousel__image">
+          <img
+            src={inboxAsset(item.image)}
+            alt={item.title}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div className="sk-carousel__caption">
+          {item.title}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div className="sk-carousel__controls">
+    <button
+      type="button"
+      className="sk-carousel__button"
+      onClick={showPreviousSlide}
+      aria-label="Previous slide"
+    >
+      ‹
+    </button>
+
+    <div
+      className="sk-carousel__progress"
+      role="progressbar"
+      aria-valuemin={1}
+      aria-valuemax={skincareSlides.length}
+      aria-valuenow={activeSlide + 1}
+    >
+      <span
+        style={{
+          width: `${
+            ((activeSlide + 1) / skincareSlides.length) * 100
+          }%`,
+        }}
+      />
+    </div>
+
+    <button
+      type="button"
+      className="sk-carousel__button"
+      onClick={showNextSlide}
+      aria-label="Next slide"
+    >
+      ›
+    </button>
+  </div>
+</div>
+
 
           <div className="sk-story__copy sk-reveal">
             <span className="sk-eyebrow">
