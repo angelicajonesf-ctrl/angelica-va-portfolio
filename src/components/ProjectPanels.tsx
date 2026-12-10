@@ -1914,7 +1914,12 @@ export function SkincarePanel() {
           }
         })
       },
-      { threshold: 0.12 }
+           {
+        root: document.querySelector(
+          '.skincare-window .ppanel__scroll'
+        ),
+        threshold: 0.12,
+      }
     )
 
     elements.forEach((el) => observer.observe(el))
@@ -1925,9 +1930,14 @@ export function SkincarePanel() {
   return (
     <div className="ppanel ppanel--window inbox-window skincare-window">
       <style>{`
-        .skincare-window .ppanel__scroll {
-          background: #fff8fb;
-        }
+       .skincare-window .ppanel__scroll {
+  background: #fff8fb;
+  height: calc(100% - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d6a5ba transparent;
+}
 
         .skincare-campaign {
           --sk-pink: #e9b7ca;
@@ -2369,8 +2379,9 @@ export function SkincarePanel() {
         </span>
       </div>
 
-      <div className="skincare-campaign">
-        <section className="sk-hero">
+            <div className="ppanel__scroll">
+        <div className="skincare-campaign">
+          <section className="sk-hero">
           <div className="sk-hero__copy sk-reveal">
             <span className="sk-eyebrow">
               SKIN1004 · POREMIZING
@@ -2580,7 +2591,8 @@ export function SkincarePanel() {
           <p>
             SKIN1004 · POREMIZING COLLECTION
           </p>
-        </section>
+       </section>
+        </div>
       </div>
     </div>
   )
