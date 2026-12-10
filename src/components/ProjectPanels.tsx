@@ -3927,7 +3927,7 @@ bottom: 12%;
           <div className="skc-hero__ribbon-content" key={copy}>
             {skincareHeroConfig.secondaryMarquee.map((item, index) => (
               <span key={`${copy}-${index}`}>
-               item} <i>✿</i>
+                {item} <i>✿</i>
               </span>
             ))}
           </div>
