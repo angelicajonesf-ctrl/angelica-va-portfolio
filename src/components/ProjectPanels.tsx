@@ -2032,23 +2032,24 @@ export function SkincarePanel() {
           transform: translateY(0);
         }
 
-        .sk-hero {
-          min-height: 490px;
-          padding: clamp(28px, 6vw, 76px);
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          align-items: center;
-          gap: 28px;
-          position: relative;
-          isolation: isolate;
-          background:
-            radial-gradient(
-              circle at 80% 20%,
-              #f4d9e5 0,
-              transparent 38%
-            ),
-            #fff8fb;
-        }
+        
+.sk-hero {
+  min-height: 490px;
+  padding: clamp(28px, 6vw, 76px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 28px;
+  position: relative;
+  isolation: isolate;
+  background-color: #fff3f6;
+  background-image: repeating-conic-gradient(
+    #f8e5eb 0% 25%,
+    #fff3f6 0% 50%
+  );
+  background-size: 68px 68px;
+}
+
 
         .sk-hero::before {
           content: '';
