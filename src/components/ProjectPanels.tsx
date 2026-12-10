@@ -1,5 +1,5 @@
 
-import { useEffect, useState, useRef, type ReactNode } from 'react'
+import { useEffect, useState, useRef, type ReactNode, type MouseEvent } from 'react'
 import { Ticket, Robot, FlowArrow, type Icon } from '@/components/slab'
 import { lazy, Suspense } from 'react'
 import AIStackGrid from './AIStackGrid'
@@ -1888,6 +1888,24 @@ const skincareProducts = [
   },
 ]
 export function SkincarePanel() {
+  
+  const skincareHeroConfig = {
+    poster: 'Romanticize Your Skincare Ritual.png',
+    badge: 'SLOW BEAUTY CLUB',
+    marquee: [
+      'romanticize your skincare ritual',
+      'SKIN1004',
+      'pink essentials',
+      'slow beauty club',
+      'a gentle reset',
+    ],
+    secondaryMarquee: [
+      'SKIN1004 POREMIZING',
+      'YOUR DAILY DOSE OF SELF-CARE',
+      'GLOW AT YOUR OWN PACE',
+    ],
+  }
+
     const skincareSlides = [
     {
       title: 'The Poremizing Collection',
@@ -1921,6 +1939,38 @@ export function SkincarePanel() {
 
   const [activeSlide, setActiveSlide] = useState(0)
   const carouselTrackRef = useRef<HTMLDivElement | null>(null)
+  
+  const heroPosterRef = useRef<HTMLDivElement | null>(null)
+  const heroSectionRef = useRef<HTMLElement | null>(null)
+
+  const handleHeroPointerMove = (
+    event: MouseEvent<HTMLDivElement>
+  ) => {
+    if (window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+      return
+    }
+
+    const poster = heroPosterRef.current
+    if (!poster) return
+
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width
+    const y = (event.clientY - bounds.top) / bounds.height
+
+    const rotateY = (x - 0.5) * 12
+    const rotateX = (0.5 - y) * 10
+
+    poster.style.transform =
+      `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`
+  }
+
+  const handleHeroPointerLeave = () => {
+    if (heroPosterRef.current) {
+      heroPosterRef.current.style.transform =
+        'rotateX(0deg) rotateY(0deg)'
+    }
+  }
+
     const goToSlide = (index: number) => {
     const track = carouselTrackRef.current
     if (!track) return
@@ -1967,6 +2017,38 @@ export function SkincarePanel() {
       elements.forEach((el) =>
         el.classList.add('is-visible')
       )
+      useEffect(() => {
+  const hero = heroSectionRef.current
+
+  if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return
+  }
+
+  const scrollContainer = hero.closest('.ppanel__scroll')
+
+  if (!scrollContainer) return
+
+  const updateParallax = () => {
+    const heroRect = hero.getBoundingClientRect()
+    const containerRect = scrollContainer.getBoundingClientRect()
+
+    const progress =
+      (containerRect.bottom - heroRect.top) /
+      (containerRect.height + heroRect.height)
+
+    const offset = (0.5 - progress) * 18
+
+    hero.style.setProperty('--skc-copy-parallax', `${offset * 0.45}px`)
+    hero.style.setProperty('--skc-poster-parallax', `${-offset}px`)
+  }
+
+  scrollContainer.addEventListener('scroll', updateParallax, { passive: true })
+  updateParallax()
+
+  return () => {
+    scrollContainer.removeEventListener('scroll', updateParallax)
+  }
+}, [])
       return
     }
 
@@ -2188,6 +2270,506 @@ export function SkincarePanel() {
   transform: rotate(-35deg);
 }
 
+/* =====================================
+   SKINCARE HERO — POST 01
+===================================== */
+
+.skc-hero {
+  --hero-ink: #392630;
+  --hero-rose: #bd7895;
+  --hero-pink: #edc5d5;
+  --hero-berry: #75455b;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 700px;
+  padding: 72px clamp(34px, 6vw, 88px) 110px;
+  overflow: hidden;
+  background: transparent;
+  color: var(--hero-ink);
+}
+
+/* Main two-column layout */
+
+.skc-hero__main {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 32px;
+  min-height: 480px;
+}
+
+/* Headline and copy */
+
+.skc-hero__copy {translate: 0 var(--skc-copy-parallax, 0px);
+  position: relative;
+  z-index: 3;
+}
+
+.skc-hero__eyebrow {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  color: #98677d;
+  opacity: 0;
+  animation: skc-hero-fade .8s ease .2s forwards;
+}
+
+.skc-hero__title {
+  margin: 26px 0 24px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(54px, 7vw, 96px);
+  font-weight: 700;
+  line-height: .96;
+  letter-spacing: -.065em;
+  color: var(--hero-ink);
+}
+
+.skc-hero__line {
+  display: block;
+  overflow: hidden;
+  padding: 0 5px 8px 0;
+}
+
+.skc-hero__word {
+  display: inline-block;
+  transform: translateY(115%);
+  animation: skc-hero-word-rise .9s cubic-bezier(.2,.75,.25,1) forwards;
+}
+
+.skc-hero__line:nth-child(1) .skc-hero__word {
+  animation-delay: .45s;
+}
+
+.skc-hero__line:nth-child(2) .skc-hero__word {
+  animation-delay: .68s;
+}
+
+.skc-hero__line:nth-child(3) .skc-hero__word {
+  animation-delay: .91s;
+}
+
+.skc-hero__title em {
+  color: var(--hero-rose);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.skc-hero__description {
+  max-width: 370px;
+  margin: 0;
+  color: #806b76;
+  font-size: 14px;
+  line-height: 1.9;
+  opacity: 0;
+  animation: skc-hero-fade-up .8s ease 1.25s forwards;
+}
+
+.skc-hero__footer {
+  margin-top: 34px;
+  color: #a17b8c;
+  font-size: 10px;
+  letter-spacing: .15em;
+  opacity: 0;
+  animation: skc-hero-fade-up .8s ease 1.5s forwards;
+}
+
+/* Poster */
+
+.skc-hero__visual {translate: 0 var(--skc-poster-parallax, 0px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  perspective: 1000px;
+}
+
+.skc-hero__poster {
+  position: relative;
+  width: min(100%, 440px);
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  transform-origin: center;
+  animation:
+    skc-hero-poster-drop 1.15s cubic-bezier(.2,.8,.25,1) .35s both,
+    skc-hero-poster-float 6s ease-in-out 1.65s infinite;
+  transition: transform .25s ease-out;
+}
+
+.skc-hero__poster img {
+  display: block;
+  width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 28px #a66d8330);
+}
+
+.skc-hero__placeholder {
+  display: none;
+  width: 85%;
+  min-height: 360px;
+  padding: 40px 24px;
+  border: 1px solid #e8bfd0;
+  background: #fff5f8;
+  color: var(--hero-berry);
+  text-align: center;
+  place-content: center;
+  gap: 14px;
+}
+
+.skc-hero__placeholder span {
+  font-size: 11px;
+  letter-spacing: .2em;
+}
+
+.skc-hero__placeholder strong {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.skc-hero__placeholder small {
+  font-size: 10px;
+  color: #a17b8c;
+}
+
+.skc-hero__poster.is-missing .skc-hero__placeholder {
+  display: grid;
+}
+
+/* Slow Beauty Club badge */
+
+.skc-hero__badge {
+  position: absolute;
+  z-index: 4;
+  right: -2%;
+  bottom: 8%;
+  width: 100px;
+  height: 100px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #edc6d6;
+  color: #79465c;
+  box-shadow: 0 8px 24px #a66d8320;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.skc-hero__badge:hover {
+  transform: scale(1.08) rotate(12deg);
+  box-shadow: 0 12px 30px #a66d8340;
+}
+
+.skc-hero__badge-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 8px;
+  line-height: 1.5;
+  letter-spacing: .13em;
+  animation: skc-hero-badge-rotate 22s linear infinite;
+}
+
+.skc-hero__badge-center {
+  font-size: 22px;
+}
+
+/* Background orbs and sparkles */
+
+.skc-hero__orbs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.skc-hero__orb {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #e9b7ca;
+  filter: blur(3px);
+  opacity: .22;
+  animation: skc-hero-orb-drift 12s ease-in-out infinite alternate;
+}
+
+.skc-hero__orb--one {
+  width: 150px;
+  height: 150px;
+  top: 12%;
+  right: 8%;
+}
+
+.skc-hero__orb--two {
+  width: 110px;
+  height: 110px;
+  top: 48%;
+  left: -35px;
+  animation-delay: -4s;
+}
+
+.skc-hero__orb--three {
+  width: 180px;
+  height: 180px;
+  bottom: 8%;
+  right: 22%;
+  animation-delay: -7s;
+}
+
+.skc-hero__sparkle {
+  position: absolute;
+  color: #b97896;
+  font-size: 22px;
+  opacity: .5;
+  animation: skc-hero-sparkle 4s ease-in-out infinite alternate;
+}
+
+.skc-hero__sparkle--one {
+  top: 18%;
+  left: 46%;
+}
+
+.skc-hero__sparkle--two {
+  top: 55%;
+  right: 5%;
+  animation-delay: -1.5s;
+}
+
+.skc-hero__sparkle--three {
+  bottom: 18%;
+  left: 8%;
+  animation-delay: -2.5s;
+}
+
+/* Two overlapping marquee ribbons */
+
+.skc-hero__ribbons {
+  position: absolute;
+  z-index: 5;
+  left: -3%;
+  right: -3%;
+  bottom: 30px;
+  height: 105px;
+  pointer-events: auto;
+}
+
+.skc-hero__ribbon {
+  position: absolute;
+  left: 0;
+  width: 106%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.skc-hero__ribbon--pink {
+  top: 10px;
+  padding: 13px 0;
+  background: #edbfd1;
+  color: #75455b;
+  transform: rotate(-1.5deg);
+}
+
+.skc-hero__ribbon--berry {
+  top: 55px;
+  padding: 9px 0;
+  background: #75455b;
+  color: #fff2f7;
+  transform: rotate(1deg);
+}
+
+.skc-hero__ribbon-track {
+  display: flex;
+  width: max-content;
+}
+
+.skc-hero__ribbon-content {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 28px;
+  padding-right: 28px;
+  animation: skc-hero-marquee 32s linear infinite;
+}
+
+.skc-hero__ribbon--berry .skc-hero__ribbon-content {
+  animation-direction: reverse;
+  animation-duration: 40s;
+}
+
+.skc-hero__ribbon-content span {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 21px;
+  font-style: italic;
+}
+
+.skc-hero__ribbon--berry .skc-hero__ribbon-content span {
+  font-family: inherit;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: .16em;
+}
+
+.skc-hero__ribbon-content i {
+  font-family: sans-serif;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.skc-hero__ribbon:hover .skc-hero__ribbon-content {
+  animation-play-state: paused;
+}
+
+/* Animations */
+
+@keyframes skc-hero-fade {
+  to { opacity: 1; }
+}
+
+@keyframes skc-hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes skc-hero-word-rise {
+  to { transform: translateY(0); }
+}
+
+@keyframes skc-hero-poster-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-65px) rotate(5deg);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(8px) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@keyframes skc-hero-poster-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -11px; }
+}
+
+@keyframes skc-hero-badge-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes skc-hero-orb-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(14px, -18px, 0); }
+}
+
+@keyframes skc-hero-sparkle {
+  from {
+    opacity: .25;
+    transform: translateY(0) scale(.85);
+  }
+  to {
+    opacity: .65;
+    transform: translateY(-8px) scale(1.08);
+  }
+}
+
+@keyframes skc-hero-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Responsive */
+
+@media (max-width: 640px) {
+  .skc-hero {
+    min-height: 0;
+    padding: 48px 26px 145px;
+  }
+
+  .skc-hero__main {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .skc-hero__title {
+    font-size: clamp(48px, 13vw, 72px);
+  }
+
+  .skc-hero__poster {
+    min-height: 300px;
+    width: min(100%, 360px);
+  }
+
+  .skc-hero__poster img {
+    max-height: 360px;
+  }
+
+  .skc-hero__badge {
+    right: 0;
+    bottom: 5%;
+    width: 82px;
+    height: 82px;
+  }
+
+  .skc-hero__ribbons {
+    bottom: 22px;
+  }
+
+  .skc-hero__ribbon-content span {
+    font-size: 16px;
+  }
+
+  .skc-hero__ribbon--berry .skc-hero__ribbon-content span {
+    font-size: 9px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .skc-hero__eyebrow,
+  .skc-hero__word,
+  .skc-hero__description,
+  .skc-hero__footer {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .skc-hero__poster,
+  .skc-hero__badge-text,
+  .skc-hero__orb,
+  .skc-hero__sparkle,
+  .skc-hero__ribbon-content {
+    animation: none;
+  }
+
+  .skc-hero__poster {
+    transform: none;
+  }
+}
+
         .skincare-campaign * {
           box-sizing: border-box;
         }
@@ -2325,6 +2907,503 @@ export function SkincarePanel() {
   box-shadow: 0 8px 24px #a66d8320;
 }
 
+
+/* =================================
+   SKINCARE HERO — POST 01
+================================= */
+
+.skc-hero {
+  --hero-ink: #392630;
+  --hero-berry: #75455b;
+  --hero-rose: #bd7895;
+  --hero-blush: #f5dce7;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 680px;
+  padding: 76px clamp(32px, 7vw, 100px) 130px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.skc-hero__main {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 35px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.skc-hero__copy {
+  position: relative;
+  z-index: 2;
+}
+
+.skc-hero__eyebrow {
+  display: inline-block;
+  color: #96677c;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  opacity: 0;
+  animation: skc-label-in .8s ease .25s forwards;
+}
+
+.skc-hero__title {
+  margin: 25px 0 24px;
+  color: var(--hero-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(55px, 7vw, 94px);
+  font-weight: 700;
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+
+.skc-hero__line {
+  display: block;
+  overflow: hidden;
+  padding: 0 5px 7px 0;
+}
+
+.skc-hero__word {
+  display: inline-block;
+  transform: translateY(115%);
+  animation: skc-word-rise .9s cubic-bezier(.2,.75,.25,1) forwards;
+}
+
+.skc-hero__line:nth-child(1) .skc-hero__word {
+  animation-delay: .65s;
+}
+
+.skc-hero__line:nth-child(2) .skc-hero__word {
+  animation-delay: .85s;
+}
+
+.skc-hero__line:nth-child(3) .skc-hero__word {
+  animation-delay: 1.05s;
+}
+
+.skc-hero__title em {
+  color: var(--hero-rose);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.skc-hero__description {
+  max-width: 370px;
+  color: #806b76;
+  font-size: 13px;
+  line-height: 1.9;
+  opacity: 0;
+  animation: skc-label-in .8s ease 1.45s forwards;
+}
+
+.skc-hero__footer {
+  margin-top: 34px;
+  color: #a17b8c;
+  font-size: 9px;
+  letter-spacing: .17em;
+  opacity: 0;
+  animation: skc-label-in .8s ease 1.7s forwards;
+}
+
+.skc-hero__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  perspective: 1000px;
+  animation: skc-poster-drop 1.2s cubic-bezier(.2,.8,.25,1) .35s both;
+}
+
+.skc-hero__poster {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  transform-style: preserve-3d;
+  transition: transform .35s ease-out;
+}
+
+.skc-hero__poster img {
+  display: block;
+  width: 100%;
+  max-height: 490px;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 28px #a66d8330);
+  animation: skc-poster-float 5s ease-in-out 1.6s infinite;
+}
+
+.skc-hero__placeholder {
+  display: none;
+  min-height: 390px;
+  padding: 35px;
+  border: 1px dashed #c995ad;
+  background: #fff5f8;
+  color: var(--hero-berry);
+  text-align: center;
+  place-content: center;
+  gap: 12px;
+}
+
+.skc-hero__poster.is-missing .skc-hero__placeholder {
+  display: grid;
+}
+
+.skc-hero__placeholder span {
+  font-size: 11px;
+  letter-spacing: .2em;
+}
+
+.skc-hero__placeholder strong {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.skc-hero__placeholder small {
+  font-size: 10px;
+}
+
+.skc-hero__badge {
+  position: absolute;
+  z-index: 3;
+  right: -3%;
+  bottom: 9%;
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c58ca5;
+  border-radius: 50%;
+  background: #f1cbd9;
+  color: #75455b;
+  box-shadow: 0 8px 24px #a66d8320;
+  transition: transform .4s ease;
+}
+
+.skc-hero__badge:hover {
+  transform: scale(1.08);
+}
+
+.skc-hero__badge-text {
+  position: absolute;
+  inset: 8px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed #b47c95;
+  border-radius: 50%;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-align: center;
+  animation: skc-badge-rotate 18s linear infinite;
+}
+
+.skc-hero__badge-center {
+  font-size: 24px;
+}
+
+.skc-hero__orbs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.skc-hero__orb {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #e9b7ca;
+  filter: blur(2px);
+  opacity: .28;
+  animation: skc-orb-drift 9s ease-in-out infinite alternate;
+}
+
+.skc-hero__orb--one {
+  width: 125px;
+  height: 125px;
+  top: 12%;
+  right: 8%;
+}
+
+.skc-hero__orb--two {
+  width: 75px;
+  height: 75px;
+  top: 55%;
+  left: 43%;
+  animation-delay: -3s;
+}
+
+.skc-hero__orb--three {
+  width: 105px;
+  height: 105px;
+  bottom: 10%;
+  right: 28%;
+  animation-delay: -5s;
+}
+
+.skc-hero__sparkle {
+  position: absolute;
+  color: #b97896;
+  opacity: .55;
+  font-size: 23px;
+  animation: skc-sparkle-drift 5s ease-in-out infinite alternate;
+}
+
+.skc-hero__sparkle--one {
+  top: 18%;
+  left: 48%;
+}
+
+.skc-hero__sparkle--two {
+  top: 48%;
+  right: 7%;
+  animation-delay: -2s;
+}
+
+.skc-hero__sparkle--three {
+  bottom: 18%;
+  left: 8%;
+  animation-delay: -3s;
+}
+
+/* Layered marquee ribbons */
+
+.skc-hero__ribbons {
+  position: absolute;
+  z-index: 4;
+  left: -2%;
+  right: -2%;
+  bottom: 35px;
+  display: grid;
+  gap: 0;
+  transform: rotate(-1.5deg);
+}
+
+.skc-hero__ribbon {
+  width: 104%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.skc-hero__ribbon--pink {
+  padding: 13px 0;
+  background: #edc4d4;
+  color: #75455b;
+}
+
+.skc-hero__ribbon--berry {
+  width: 102%;
+  margin-top: -2px;
+  padding: 8px 0;
+  background: #75455b;
+  color: #fff2f7;
+  transform: rotate(1deg);
+}
+
+.skc-hero__ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: skc-ribbon-left 32s linear infinite;
+}
+
+.skc-hero__ribbon--berry .skc-hero__ribbon-track {
+  animation-name: skc-ribbon-right;
+  animation-duration: 40s;
+}
+
+.skc-hero__ribbon:hover .skc-hero__ribbon-track {
+  animation-play-state: paused;
+}
+
+.skc-hero__ribbon-content {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 26px;
+  padding-right: 26px;
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 2.3vw, 25px);
+  font-style: italic;
+}
+
+.skc-hero__ribbon--berry .skc-hero__ribbon-content {
+  font-size: 12px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.skc-hero__ribbon-content i {
+  font-family: sans-serif;
+  font-size: 12px;
+  font-style: normal;
+}
+
+/* Animations */
+
+@keyframes skc-label-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes skc-word-rise {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes skc-poster-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-65px) rotate(-5deg);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(8px) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@keyframes skc-poster-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-11px);
+  }
+}
+
+@keyframes skc-badge-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes skc-orb-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(14px, -18px, 0);
+  }
+}
+
+@keyframes skc-sparkle-drift {
+  from {
+    transform: translateY(0) rotate(0);
+  }
+  to {
+    transform: translateY(-10px) rotate(18deg);
+  }
+}
+
+@keyframes skc-ribbon-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes skc-ribbon-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 640px) {
+  .skc-hero {
+    min-height: 900px;
+    padding: 48px 26px 150px;
+  }
+
+  .skc-hero__main {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .skc-hero__title {
+    font-size: clamp(52px, 13vw, 76px);
+  }
+
+  .skc-hero__visual {
+    width: 100%;
+  }
+
+  .skc-hero__poster {
+    max-width: 330px;
+  }
+
+  .skc-hero__poster img {
+    max-height: 350px;
+  }
+
+  .skc-hero__badge {
+    right: 2%;
+    bottom: 5%;
+    width: 84px;
+    height: 84px;
+  }
+
+  .skc-hero__ribbons {
+    bottom: 35px;
+  }
+
+  .skc-hero__ribbon-content {
+    font-size: 16px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .skc-hero__poster {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skc-hero__eyebrow,
+  .skc-hero__word,
+  .skc-hero__description,
+  .skc-hero__footer,
+  .skc-hero__visual,
+  .skc-hero__poster img,
+  .skc-hero__badge-text,
+  .skc-hero__orb,
+  .skc-hero__sparkle,
+  .skc-hero__ribbon-track {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .skc-hero__line {
+    overflow: visible;
+  }
+
+  .skc-hero__word {
+    transform: none;
+  }
+}
 
 
         .sk-marquee {
@@ -2750,76 +3829,111 @@ export function SkincarePanel() {
     <span className="skc-bg__petal skc-bg__petal--three" />
   </div>
 </div>
-          <section className="sk-hero">
-          <div className="sk-hero__copy sk-reveal">
-            <span className="sk-eyebrow">
-              SKIN1004 · POREMIZING
-            </span>
+          
+<section className="skc-hero" ref={heroSectionRef}>
+  <div className="skc-hero__orbs" aria-hidden="true">
+    <span className="skc-hero__orb skc-hero__orb--one" />
+    <span className="skc-hero__orb skc-hero__orb--two" />
+    <span className="skc-hero__orb skc-hero__orb--three" />
+    <span className="skc-hero__sparkle skc-hero__sparkle--one">✧</span>
+    <span className="skc-hero__sparkle skc-hero__sparkle--two">✳</span>
+    <span className="skc-hero__sparkle skc-hero__sparkle--three">✧</span>
+  </div>
 
-            <h2>
-              Romanticize
-              <br />
-              your <em>skincare</em>
-              <br />
-              ritual.
-            </h2>
+  <div className="skc-hero__main">
+    <div className="skc-hero__copy">
+      <span className="skc-hero__eyebrow">
+        SKIN1004 · POREMIZING
+      </span>
 
-            <p>
-              A little moment for yourself.
-              A gentle reset for your skin.
-              Make every step feel like a ritual.
-            </p>
+      <h2 className="skc-hero__title">
+        <span className="skc-hero__line">
+          <span className="skc-hero__word">Romanticize</span>
+        </span>
+        <span className="skc-hero__line">
+          <span className="skc-hero__word">
+            your <em>skincare</em>
+          </span>
+        </span>
+        <span className="skc-hero__line">
+          <span className="skc-hero__word">ritual.</span>
+        </span>
+      </h2>
 
-            <div className="sk-hero__note">
-              Your daily dose of self-care — 01
-            </div>
-          </div>
+      <p className="skc-hero__description">
+        A little moment for yourself. A gentle reset for
+        your skin. Make every step feel like a ritual.
+      </p>
 
-          <div className="sk-hero__visual sk-reveal">
-            <img
-              src={inboxAsset(
-                'Romanticize Your Skincare Ritual.png'
-              )}
-              alt="Romanticize your skincare ritual campaign artwork"
-            />
+      <div className="skc-hero__footer">
+        YOUR DAILY DOSE OF SELF-CARE — 01
+      </div>
+    </div>
 
-            <div className="sk-hero__stamp">
-              slow
-              <br />
-              beauty
-              <br />
-              club
-            </div>
-          </div>
-        </section>
+    <div
+  className="skc-hero__visual"
+  onMouseMove={handleHeroPointerMove}
+  onMouseLeave={handleHeroPointerLeave}
+>
+      <div className="skc-hero__poster" ref={heroPosterRef}>
+        <img
+          src={inboxAsset(skincareHeroConfig.poster)}
+          alt="Romanticize your skincare ritual campaign artwork"
+          onError={(event) => {
+            event.currentTarget.style.display = 'none'
+            event.currentTarget.parentElement?.classList.add('is-missing')
+          }}
+        />
 
-        <div className="sk-marquee" aria-label="Glow, reset, ritual">
-          <div className="sk-marquee__track">
-            {[0, 1].map((copy) => (
-              <div
-                className="sk-marquee__content"
-                key={copy}
-                aria-hidden={copy === 1}
-              >
-                <span>✳</span>
-                GLOW
-                <span>✳</span>
-                RESET
-                <span>✳</span>
-                RITUAL
-                <span>✳</span>
-                SLOW DOWN
-                <span>✳</span>
-                GLOW
-                <span>✳</span>
-                RESET
-                <span>✳</span>
-                RITUAL
-                <span>✳</span>
-              </div>
+        <div className="skc-hero__placeholder">
+          <span>SKIN1004</span>
+          <strong>Your campaign poster</strong>
+          <small>Poster image unavailable</small>
+        </div>
+      </div>
+
+      <div className="skc-hero__badge">
+        <span className="skc-hero__badge-text">
+          {`${skincareHeroConfig.badge} · ${skincareHeroConfig.badge} · `}
+        </span>
+        <span className="skc-hero__badge-center">
+          ✳
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div className="skc-hero__ribbons">
+    <div className="skc-hero__ribbon skc-hero__ribbon--pink">
+      <div className="skc-hero__ribbon-track">
+        {[0, 1].map((copy) => (
+          <div className="skc-hero__ribbon-content" key={copy}>
+            {skincareHeroConfig.marquee.map((item, index) => (
+              <span key={`${copy}-${index}`}>
+                {item} <i>✳</i>
+              </span>
             ))}
           </div>
-        </div>
+        ))}
+      </div>
+    </div>
+
+    <div className="skc-hero__ribbon skc-hero__ribbon--berry">
+      <div className="skc-hero__ribbon-track">
+        {[0, 1].map((copy) => (
+          <div className="skc-hero__ribbon-content" key={copy}>
+            {skincareHeroConfig.secondaryMarquee.map((item, index) => (
+              <span key={`${copy}-${index}`}>
+                {item} <i>✧</i>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
 
         <section className="sk-story">
           
