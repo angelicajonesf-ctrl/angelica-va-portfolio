@@ -1886,7 +1886,7 @@ const skincareProducts = [
     title: 'Light Gel Cream',
     file: 'poremizing-light-gel-cream.png',
   },
-
+]
 export function SkincarePanel() {
   useEffect(() => {
     const elements = document.querySelectorAll(
