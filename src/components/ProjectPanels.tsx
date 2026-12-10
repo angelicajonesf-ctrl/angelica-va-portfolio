@@ -1892,18 +1892,18 @@ export function SkincarePanel() {
   const skincareHeroConfig = {
     poster: 'Romanticize Your Skincare Ritual.png',
     badge: 'SLOW BEAUTY CLUB',
-    marquee: [
-      'romanticize your skincare ritual',
-      'SKIN1004',
-      'pink essentials',
-      'slow beauty club',
-      'a gentle reset',
-    ],
-    secondaryMarquee: [
-      'SKIN1004 POREMIZING',
-      'YOUR DAILY DOSE OF SELF-CARE',
-      'GLOW AT YOUR OWN PACE',
-    ],
+   marquee: [
+  'romanticize your skincare ritual',
+  'a little moment for yourself',
+  'slow beauty club',
+  'glow at your own pace',
+  'SKIN1004',
+],
+secondaryMarquee: [
+  '✿ POREMIZING COLLECTION',
+  '✿ YOUR DAILY SKINCARE RITUAL',
+  '✿ MADE FOR YOUR MOMENTS',
+],
   }
 
     const skincareSlides = [
@@ -2116,27 +2116,16 @@ export function SkincarePanel() {
 
 
 
+
 .skc-bg__wash {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(
-      circle at 15% 15%,
-      #f8dce7 0,
-      transparent 38%
-    ),
-    radial-gradient(
-      circle at 85% 40%,
-      #f6dce7 0,
-      transparent 42%
-    ),
-    linear-gradient(
-      135deg,
-      #fbeaf1,
-      #f8e3ec 55%,
-      #fcecf2
-    );
+    radial-gradient(circle at 15% 15%, #fff1f6 0, transparent 40%),
+    radial-gradient(circle at 85% 40%, #fcecf3 0, transparent 44%),
+    linear-gradient(135deg, #fff7fa, #fceef4 55%, #fff8fb);
 }
+
 
 
 
@@ -2145,12 +2134,12 @@ export function SkincarePanel() {
 .skc-bg__gingham {
   position: absolute;
   inset: 0;
-  opacity: 0.38;
+  opacity: 0.22;
   background-color: #fbeaf1;
   background-image:
     linear-gradient(
       90deg,
-      rgba(218, 145, 174, 0.38) 50%,
+      rgba(218, 145, 174, 0.24) 50%,
       transparent 50%
     ),
     linear-gradient(
@@ -2275,10 +2264,10 @@ export function SkincarePanel() {
 ===================================== */
 
 .skc-hero {
-  --hero-ink: #392630;
-  --hero-rose: #bd7895;
-  --hero-pink: #edc5d5;
-  --hero-berry: #75455b;
+  --hero-ink: #59434d;
+  --hero-rose: #d5a0b5;
+  --hero-pink: #f7e5ed;
+  --hero-berry: #a87990;
 
   position: relative;
   isolation: isolate;
@@ -2444,25 +2433,27 @@ export function SkincarePanel() {
 
 /* Slow Beauty Club badge */
 
+
 .skc-hero__badge {
   position: absolute;
-  z-index: 4;
-  right: -2%;
-  bottom: 8%;
-  width: 100px;
-  height: 100px;
+  z-index: 5;
+  right: 8%;
+bottom: 12%;
+  width: 112px;
+  height: 112px;
   display: grid;
   place-items: center;
+  border: 1px solid #e8b9cc;
   border-radius: 50%;
-  background: #edc6d6;
-  color: #79465c;
-  box-shadow: 0 8px 24px #a66d8320;
+  background: rgba(255, 244, 248, .94);
+  color: #a66d83;
+  box-shadow: 0 5px 18px rgba(166, 109, 131, .12);
   transition: transform .35s ease, box-shadow .35s ease;
 }
 
 .skc-hero__badge:hover {
-  transform: scale(1.08) rotate(12deg);
-  box-shadow: 0 12px 30px #a66d8340;
+  transform: scale(1.06);
+  box-shadow: 0 8px 22px rgba(166, 109, 131, .18);
 }
 
 .skc-hero__badge-text {
@@ -2470,18 +2461,21 @@ export function SkincarePanel() {
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 12px;
+  padding: 9px;
   border-radius: 50%;
   text-align: center;
+  font-family: Georgia, serif;
   font-size: 8px;
   line-height: 1.5;
-  letter-spacing: .13em;
-  animation: skc-hero-badge-rotate 22s linear infinite;
+  letter-spacing: .16em;
+  animation: skc-hero-badge-rotate 24s linear infinite;
 }
 
 .skc-hero__badge-center {
-  font-size: 22px;
+  font-size: 25px;
+  color: #c987a2;
 }
+
 
 /* Background orbs and sparkles */
 
@@ -2553,38 +2547,40 @@ export function SkincarePanel() {
 
 /* Two overlapping marquee ribbons */
 
+
 .skc-hero__ribbons {
   position: absolute;
-  z-index: 5;
-  left: -3%;
-  right: -3%;
-  bottom: 30px;
-  height: 105px;
-  pointer-events: auto;
+  z-index: 6;
+  left: -5%;
+  right: -5%;
+  bottom: 28px;
+  height: 125px;
+  pointer-events: none;
 }
 
 .skc-hero__ribbon {
   position: absolute;
-  left: 0;
+  left: -2%;
   width: 106%;
   overflow: hidden;
   white-space: nowrap;
+  pointer-events: auto;
 }
 
 .skc-hero__ribbon--pink {
-  top: 10px;
-  padding: 13px 0;
-  background: #edbfd1;
-  color: #75455b;
-  transform: rotate(-1.5deg);
+  top: 12px;
+  padding: 14px 0;
+  background: #f5dce7;
+  color: #9b647b;
+  transform: rotate(-3.5deg);
 }
 
 .skc-hero__ribbon--berry {
-  top: 55px;
-  padding: 9px 0;
-  background: #75455b;
-  color: #fff2f7;
-  transform: rotate(1deg);
+  top: 65px;
+  padding: 11px 0;
+  background: #d9a9bd;
+  color: #fff8fb;
+  transform: rotate(2.5deg);
 }
 
 .skc-hero__ribbon-track {
@@ -2596,14 +2592,14 @@ export function SkincarePanel() {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  gap: 28px;
-  padding-right: 28px;
-  animation: skc-hero-marquee 32s linear infinite;
+  gap: 30px;
+  padding-right: 30px;
+  animation: skc-hero-marquee 34s linear infinite;
 }
 
 .skc-hero__ribbon--berry .skc-hero__ribbon-content {
   animation-direction: reverse;
-  animation-duration: 40s;
+  animation-duration: 42s;
 }
 
 .skc-hero__ribbon-content span {
@@ -2611,27 +2607,34 @@ export function SkincarePanel() {
   align-items: center;
   gap: 22px;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 21px;
+  font-size: 20px;
   font-style: italic;
+  letter-spacing: .025em;
 }
 
 .skc-hero__ribbon--berry .skc-hero__ribbon-content span {
   font-family: inherit;
   font-size: 10px;
   font-style: normal;
-  font-weight: 600;
-  letter-spacing: .16em;
+  font-weight: 500;
+  letter-spacing: .18em;
 }
 
 .skc-hero__ribbon-content i {
   font-family: sans-serif;
-  font-size: 12px;
+  font-size: 17px;
   font-style: normal;
+  color: #c1849e;
+}
+
+.skc-hero__ribbon--berry .skc-hero__ribbon-content i {
+  color: #fff4f8;
 }
 
 .skc-hero__ribbon:hover .skc-hero__ribbon-content {
   animation-play-state: paused;
 }
+
 
 /* Animations */
 
@@ -3910,7 +3913,7 @@ export function SkincarePanel() {
           <div className="skc-hero__ribbon-content" key={copy}>
             {skincareHeroConfig.marquee.map((item, index) => (
               <span key={`${copy}-${index}`}>
-                {item} <i>✳</i>
+                {item} <i>✿</i>
               </span>
             ))}
           </div>
@@ -3924,7 +3927,7 @@ export function SkincarePanel() {
           <div className="skc-hero__ribbon-content" key={copy}>
             {skincareHeroConfig.secondaryMarquee.map((item, index) => (
               <span key={`${copy}-${index}`}>
-                {item} <i>✧</i>
+               item} <i>✿</i>
               </span>
             ))}
           </div>
