@@ -1886,37 +1886,6 @@ const skincareProducts = [
     title: 'Light Gel Cream',
     file: 'poremizing-light-gel-cream.png',
   },
-  ]
-const skincareSlides = [
-  {
-    title: 'The Poremizing Collection',
-    image: 'SKIN1004 Poremizing Collection – Instagram Carousel.png',
-  },
-  {
-    title: 'Deep Cleansing Foam',
-    image: 'poremizing-deep-cleansing-foam.png',
-  },
-  {
-    title: 'Quick Clay Stick Mask',
-    image: 'poremizing-quick-clay-stick-mask.png',
-  },
-  {
-    title: 'Clear Toner',
-    image: 'poremizing-clear-toner.png',
-  },
-  {
-    title: 'Fresh Ampoule',
-    image: 'poremizing-fresh-ampoule.png',
-  },
-  {
-    title: 'Light Gel Cream',
-    image: 'poremizing-light-gel-cream.png',
-  },
-  {
-    title: 'Your Skincare Routine',
-    image: 'poremizing-skincare-routine.png',
-  },
-]
 
 export function SkincarePanel() {
   useEffect(() => {
