@@ -1867,12 +1867,12 @@ function LiveFrame({
 
 const skincareProducts = [
   {
-    title: 'Quick Clay Stick Mask',
-    file: 'poremizing-quick-clay-stick-mask.png',
-  },
-  {
     title: 'Deep Cleansing Foam',
     file: 'poremizing-deep-cleansing-foam.png',
+  },
+  {
+    title: 'Quick Clay Stick Mask',
+    file: 'poremizing-quick-clay-stick-mask.png',
   },
   {
     title: 'Clear Toner',
