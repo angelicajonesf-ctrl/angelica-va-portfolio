@@ -2023,6 +2023,167 @@ export function SkincarePanel() {
   z-index: 1;
 }
 
+.skc-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #fff3f7;
+}
+
+.skc-bg__wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      #f8dce7 0,
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 85% 40%,
+      #f6dce7 0,
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      #fff7fa,
+      #fcecf2 55%,
+      #fff5f8
+    );
+}
+
+.skc-bg__gingham {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(
+      90deg,
+      #e8a9c1 25%,
+      transparent 25%,
+      transparent 75%,
+      #e8a9c1 75%
+    ),
+    linear-gradient(
+      0deg,
+      #e8a9c1 25%,
+      transparent 25%,
+      transparent 75%,
+      #e8a9c1 75%
+    );
+  background-size: 44px 44px;
+  background-position: 0 0, 22px 22px;
+}
+
+.skc-bg__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background-image: radial-gradient(
+    #a66d83 0.45px,
+    transparent 0.6px
+  );
+  background-size: 5px 5px;
+}
+
+.skc-bg__glows {
+  position: absolute;
+  inset: 0;
+}
+
+.skc-bg__orb {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #f4c8d9;
+  filter: blur(2px);
+  opacity: 0.38;
+}
+
+.skc-bg__orb--one {
+  width: 180px;
+  height: 180px;
+  top: 8%;
+  left: -65px;
+}
+
+.skc-bg__orb--two {
+  width: 120px;
+  height: 120px;
+  top: 35%;
+  right: -35px;
+}
+
+.skc-bg__orb--three {
+  width: 210px;
+  height: 210px;
+  top: 62%;
+  left: 12%;
+}
+
+.skc-bg__orb--four {
+  width: 150px;
+  height: 150px;
+  bottom: 3%;
+  right: 8%;
+}
+
+.skc-bg__details {
+  position: absolute;
+  inset: 0;
+}
+
+.skc-bg__sparkle {
+  position: absolute;
+  color: #b97896;
+  font-size: 25px;
+  opacity: 0.55;
+}
+
+.skc-bg__sparkle--one {
+  top: 12%;
+  left: 48%;
+}
+
+.skc-bg__sparkle--two {
+  top: 45%;
+  right: 8%;
+}
+
+.skc-bg__sparkle--three {
+  bottom: 12%;
+  left: 6%;
+}
+
+.skc-bg__petal {
+  position: absolute;
+  width: 20px;
+  height: 32px;
+  border-radius: 100% 0 100% 0;
+  background: #e9b7ca;
+  opacity: 0.35;
+}
+
+.skc-bg__petal--one {
+  top: 22%;
+  right: 20%;
+  transform: rotate(35deg);
+}
+
+.skc-bg__petal--two {
+  top: 70%;
+  right: 15%;
+  transform: rotate(85deg);
+}
+
+.skc-bg__petal--three {
+  bottom: 18%;
+  left: 35%;
+  transform: rotate(-35deg);
+}
+
         .skincare-campaign * {
           box-sizing: border-box;
         }
