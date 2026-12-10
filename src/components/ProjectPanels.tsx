@@ -2004,16 +2004,24 @@ export function SkincarePanel() {
   scrollbar-color: #d6a5ba transparent;
 }
 
-        .skincare-campaign {
-          --sk-pink: #e9b7ca;
-          --sk-deep: #743e55;
-          --sk-ink: #392a32;
-          --sk-soft: #f8e8ef;
-          color: var(--sk-ink);
-          overflow: hidden;
-          background: #fff8fb;
-          font-family: inherit;
-        }
+       .skincare-campaign {
+  --sk-pink: #e9b7ca;
+  --sk-deep: #743e55;
+  --sk-ink: #392a32;
+  --sk-soft: #f8e8ef;
+
+  position: relative;
+  isolation: isolate;
+  color: var(--sk-ink);
+  overflow: hidden;
+  background: #fff5f8;
+  font-family: inherit;
+}
+
+.skincare-campaign > :not(.skc-bg) {
+  position: relative;
+  z-index: 1;
+}
 
         .skincare-campaign * {
           box-sizing: border-box;
@@ -2042,12 +2050,7 @@ export function SkincarePanel() {
   gap: 28px;
   position: relative;
   isolation: isolate;
-  background-color: #fff3f6;
-  background-image: repeating-conic-gradient(
-    #f8e5eb 0% 25%,
-    #fff3f6 0% 50%
-  );
-  background-size: 68px 68px;
+  background: transparent;
 }
 
 
@@ -2554,6 +2557,27 @@ export function SkincarePanel() {
 
             <div className="ppanel__scroll">
         <div className="skincare-campaign">
+          <div className="skc-bg" aria-hidden="true">
+  <div className="skc-bg__wash" />
+  <div className="skc-bg__gingham" />
+  <div className="skc-bg__grain" />
+
+  <div className="skc-bg__glows">
+    <span className="skc-bg__orb skc-bg__orb--one" />
+    <span className="skc-bg__orb skc-bg__orb--two" />
+    <span className="skc-bg__orb skc-bg__orb--three" />
+    <span className="skc-bg__orb skc-bg__orb--four" />
+  </div>
+
+  <div className="skc-bg__details">
+    <span className="skc-bg__sparkle skc-bg__sparkle--one">✧</span>
+    <span className="skc-bg__sparkle skc-bg__sparkle--two">✳</span>
+    <span className="skc-bg__sparkle skc-bg__sparkle--three">✧</span>
+    <span className="skc-bg__petal skc-bg__petal--one" />
+    <span className="skc-bg__petal skc-bg__petal--two" />
+    <span className="skc-bg__petal skc-bg__petal--three" />
+  </div>
+</div>
           <section className="sk-hero">
           <div className="sk-hero__copy sk-reveal">
             <span className="sk-eyebrow">
