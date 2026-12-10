@@ -2032,46 +2032,50 @@ export function SkincarePanel() {
   background: #fff3f7;
 }
 
+
 .skc-bg__wash {
   position: absolute;
   inset: 0;
   background:
     radial-gradient(
       circle at 15% 15%,
-      #f8dce7 0,
-      transparent 34%
+      #fff5f8 0,
+      transparent 38%
     ),
     radial-gradient(
       circle at 85% 40%,
-      #f6dce7 0,
-      transparent 38%
+      #fff7fa 0,
+      transparent 42%
     ),
     linear-gradient(
       135deg,
-      #fff7fa,
-      #fcecf2 55%,
-      #fff5f8
+      #fff9fb,
+      #fff3f7 55%,
+      #fffafb
     );
 }
+
+
 
 
 .skc-bg__gingham {
   position: absolute;
   inset: 0;
-  opacity: 0.24;
-  background-color: #fff1f5;
+  opacity: 0.13;
+  background-color: #fff9fb;
   background-image:
     linear-gradient(
       90deg,
-      rgba(222, 155, 180, 0.28) 50%,
+      rgba(222, 155, 180, 0.20) 50%,
       transparent 50%
     ),
     linear-gradient(
-      rgba(222, 155, 180, 0.28) 50%,
+      rgba(222, 155, 180, 0.20) 50%,
       transparent 50%
     );
   background-size: 64px 64px;
 }
+
 
 
 .skc-bg__grain {
