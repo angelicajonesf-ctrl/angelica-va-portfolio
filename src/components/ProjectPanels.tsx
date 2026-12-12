@@ -1945,35 +1945,36 @@ secondaryMarquee: [
   const heroSectionRef = useRef<HTMLElement | null>(null)
 
 
-  const handleHeroPointerMove = (
-    event: MouseEvent<HTMLDivElement>
-  ) => {
-    if (window.matchMedia('(hover: none), (pointer: coarse)').matches) {
-      return
-    }
-
-    const poster = heroPosterRef.current?.querySelector('img')
-    if (!poster) return
-
-    const bounds = event.currentTarget.getBoundingClientRect()
-
-    const x = (event.clientX - bounds.left) / bounds.width
-    const y = (event.clientY - bounds.top) / bounds.height
-
-    const rotateY = (x - 0.5) * 12
-    const rotateX = (0.5 - y) * 10
-
-    poster.style.transform =
-      `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.025)`
+ 
+const handleHeroPointerMove = (
+  event: MouseEvent<HTMLDivElement>
+) => {
+  if (window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+    return
   }
 
-  const handleHeroPointerLeave = () => {
-    const poster = heroPosterRef.current?.querySelector('img')
-    if (!poster) return
+  const poster = heroPosterRef.current?.querySelector('img')
+  if (!poster) return
 
-    poster.style.transform =
-      'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)'
-  }
+  const bounds = poster.getBoundingClientRect()
+
+  const x = (event.clientX - bounds.left) / bounds.width
+  const y = (event.clientY - bounds.top) / bounds.height
+
+  const rotateY = Math.max(-12, Math.min(12, (x - 0.5) * 24))
+  const rotateX = Math.max(-10, Math.min(10, (0.5 - y) * 20))
+
+  poster.style.transform =
+    `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.04)`
+}
+
+const handleHeroPointerLeave = () => {
+  const poster = heroPosterRef.current?.querySelector('img')
+  if (!poster) return
+
+  poster.style.transform =
+    'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)'
+}
 
 
     const goToSlide = (index: number) => {
@@ -2402,7 +2403,7 @@ padding: 72px clamp(34px, 6vw, 88px) 160px;
   object-fit: contain;
   filter: drop-shadow(0 22px 28px #a66d8330);
   transform-style: preserve-3d;
-transition: transform .3s ease-out;
+transition: transform 0.08s ease-out;
 will-change: transform;
 }
 
