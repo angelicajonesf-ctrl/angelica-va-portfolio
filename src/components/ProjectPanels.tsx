@@ -2549,24 +2549,26 @@ bottom: 12%;
 
 
 
+
 .skc-hero__ribbons {
   position: absolute;
   z-index: 6;
-  left: -5%;
-  right: -5%;
-  bottom: 18px;
-  height: 105px;
+  left: -3%;
+  right: -3%;
+  bottom: 28px;
+  height: 55px;
   pointer-events: none;
 }
 
 .skc-hero__ribbon--pink {
-  top: 5px;
-  padding: 13px 0;
+  top: 6px;
+  padding: 8px 0;
   background: #f5dce7;
   color: #9b647b;
-  transform: rotate(-3deg);
+  transform: rotate(0deg);
   transform-origin: center;
 }
+
 
 .skc-hero__ribbon--berry {
   top: 47px;
@@ -2600,9 +2602,9 @@ bottom: 12%;
 .skc-hero__ribbon-content span {
   display: inline-flex;
   align-items: center;
-  gap: 22px;
+  gap: 14px;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 20px;
+  font-size: 15px;
   font-style: italic;
   letter-spacing: .025em;
 }
@@ -2617,7 +2619,7 @@ bottom: 12%;
 
 .skc-hero__ribbon-content i {
   font-family: sans-serif;
-  font-size: 17px;
+  font-size: 12px;
   font-style: normal;
   color: #c1849e;
 }
