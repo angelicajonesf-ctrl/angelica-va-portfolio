@@ -1944,6 +1944,7 @@ secondaryMarquee: [
   const heroPosterRef = useRef<HTMLDivElement | null>(null)
   const heroSectionRef = useRef<HTMLElement | null>(null)
 
+
   const handleHeroPointerMove = (
     event: MouseEvent<HTMLDivElement>
   ) => {
@@ -1951,10 +1952,11 @@ secondaryMarquee: [
       return
     }
 
-    const poster = heroPosterRef.current
+    const poster = heroPosterRef.current?.querySelector('img')
     if (!poster) return
 
     const bounds = event.currentTarget.getBoundingClientRect()
+
     const x = (event.clientX - bounds.left) / bounds.width
     const y = (event.clientY - bounds.top) / bounds.height
 
@@ -1962,15 +1964,17 @@ secondaryMarquee: [
     const rotateX = (0.5 - y) * 10
 
     poster.style.transform =
-      `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`
+      `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.025)`
   }
 
   const handleHeroPointerLeave = () => {
-    if (heroPosterRef.current) {
-      heroPosterRef.current.style.transform =
-        'rotateX(0deg) rotateY(0deg)'
-    }
+    const poster = heroPosterRef.current?.querySelector('img')
+    if (!poster) return
+
+    poster.style.transform =
+      'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)'
   }
+
 
     const goToSlide = (index: number) => {
     const track = carouselTrackRef.current
@@ -2397,6 +2401,9 @@ padding: 72px clamp(34px, 6vw, 88px) 160px;
   max-height: 480px;
   object-fit: contain;
   filter: drop-shadow(0 22px 28px #a66d8330);
+  transform-style: preserve-3d;
+transition: transform .3s ease-out;
+will-change: transform;
 }
 
 .skc-hero__placeholder {
