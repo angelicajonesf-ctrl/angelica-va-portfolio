@@ -1892,12 +1892,13 @@ export function SkincarePanel() {
   const skincareHeroConfig = {
     poster: 'Romanticize Your Skincare Ritual.png',
     badge: 'SLOW BEAUTY CLUB',
-   marquee: [
-  'romanticize your skincare ritual',
-  'a little moment for yourself',
-  'slow beauty club',
-  'glow at your own pace',
-  'SKIN1004',
+  marquee: [
+  'your 5-step pore-care ritual',
+  'smoother-looking skin',
+  'gentle exfoliation',
+  'lightweight hydration',
+  'refined-looking pores',
+  'SKIN1004 POREMIZING',
 ],
 secondaryMarquee: [
   '✿ POREMIZING COLLECTION',
@@ -2580,9 +2581,12 @@ bottom: 12%;
 }
 
 
+
 .skc-hero__ribbon-track {
   display: flex;
   width: max-content;
+  animation: skc-hero-marquee 32s linear infinite;
+  will-change: transform;
 }
 
 .skc-hero__ribbon-content {
@@ -2591,8 +2595,9 @@ bottom: 12%;
   flex-shrink: 0;
   gap: 30px;
   padding-right: 30px;
-  animation: skc-hero-marquee 34s linear infinite;
+  animation: none;
 }
+
 
 .skc-hero__ribbon--berry .skc-hero__ribbon-content {
   animation-direction: reverse;
@@ -2695,8 +2700,12 @@ bottom: 12%;
 }
 
 @keyframes skc-hero-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Responsive */
