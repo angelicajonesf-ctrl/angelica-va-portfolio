@@ -3901,14 +3901,7 @@ bottom: 12%;
         </div>
       </div>
 
-      <div className="skc-hero__badge">
-        <span className="skc-hero__badge-text">
-          {`${skincareHeroConfig.badge} · ${skincareHeroConfig.badge} · `}
-        </span>
-        <span className="skc-hero__badge-center">
-          ✳
-        </span>
-      </div>
+     
     </div>
   </div>
 
