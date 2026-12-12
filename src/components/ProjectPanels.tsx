@@ -2271,8 +2271,8 @@ secondaryMarquee: [
 
   position: relative;
   isolation: isolate;
-  min-height: 700px;
-  padding: 72px clamp(34px, 6vw, 88px) 110px;
+ min-height: 760px;
+padding: 72px clamp(34px, 6vw, 88px) 160px;
   overflow: hidden;
   background: transparent;
   color: var(--hero-ink);
@@ -2548,40 +2548,35 @@ bottom: 12%;
 /* Two overlapping marquee ribbons */
 
 
+
 .skc-hero__ribbons {
   position: absolute;
   z-index: 6;
   left: -5%;
   right: -5%;
-  bottom: 28px;
-  height: 125px;
+  bottom: 18px;
+  height: 105px;
   pointer-events: none;
 }
 
-.skc-hero__ribbon {
-  position: absolute;
-  left: -2%;
-  width: 106%;
-  overflow: hidden;
-  white-space: nowrap;
-  pointer-events: auto;
-}
-
 .skc-hero__ribbon--pink {
-  top: 12px;
-  padding: 14px 0;
+  top: 5px;
+  padding: 13px 0;
   background: #f5dce7;
   color: #9b647b;
-  transform: rotate(-3.5deg);
+  transform: rotate(-3deg);
+  transform-origin: center;
 }
 
 .skc-hero__ribbon--berry {
-  top: 65px;
+  top: 47px;
   padding: 11px 0;
   background: #d9a9bd;
   color: #fff8fb;
-  transform: rotate(2.5deg);
+  transform: rotate(-3deg);
+  transform-origin: center;
 }
+
 
 .skc-hero__ribbon-track {
   display: flex;
