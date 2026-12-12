@@ -3915,20 +3915,6 @@ bottom: 12%;
         ))}
       </div>
     </div>
-
-    <div className="skc-hero__ribbon skc-hero__ribbon--berry">
-      <div className="skc-hero__ribbon-track">
-        {[0, 1].map((copy) => (
-          <div className="skc-hero__ribbon-content" key={copy}>
-            {skincareHeroConfig.secondaryMarquee.map((item, index) => (
-              <span key={`${copy}-${index}`}>
-                {item} <i>✿</i>
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
   </div>
 </section>
 
